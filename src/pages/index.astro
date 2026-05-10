@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+---
+
+<Base title="GiviKDev" description="Software engineering, AI-assisted development, and open source.">
+  <section class="mb-16">
+    <h1 class="text-3xl font-bold mb-4">Hey, I'm Givi.</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
+      Software engineer from Georgia. I build things, then I make them better.
+      If something works, that's not a reason to stop looking at it. That's a
+      reason to ask whether it could work better.
+    </p>
+    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+      "Don't fix what isn't broken" is how you end up mass-producing mediocrity
+      with a clear conscience.
+    </p>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="text-xl font-semibold mb-6">What I'm working on</h2>
+    <div class="space-y-4">
+      <a
+        href="/ai-driven-development/"
+        class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
+      >
+        <h3 class="text-lg font-semibold">AI-Driven Development</h3>
+        <p class="text-gray-600 dark:text-gray-400 mt-1">
+          A quality methodology for AI-assisted software development.
+          Six layers, adopted incrementally, each addressing a gap the previous layer cannot fill.
+        </p>
+      </a>
+      <a
+        href="https://github.com/GiviKDev/oauth"
+        class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
+      >
+        <h3 class="text-lg font-semibold">GiviKDev.OAuth</h3>
+        <p class="text-gray-600 dark:text-gray-400 mt-1">
+          OAuth 2.1 facade for ASP.NET Core. Bridges MCP servers with enterprise
+          identity providers that don't support the full OAuth stack MCP requires.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <h2 class="text-xl font-semibold mb-6">Recent Posts</h2>
+      <ul class="space-y-4">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`} class="group block">
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="text-sm text-gray-500 dark:text-gray-500"
+              >
+                {post.data.pubDate.toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })}
+              </time>
+              <h3 class="font-medium group-hover:text-accent dark:group-hover:text-accent-dark">
+                {post.data.title}
+              </h3>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,106 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title="AI-Driven Development - GiviKDev"
+  description="A quality methodology for AI-assisted software development. Six layers, adopted incrementally."
+>
+  <h1 class="text-3xl font-bold mb-4">AI-Driven Development</h1>
+  <p class="text-lg text-gray-600 dark:text-gray-400 mb-2">
+    A quality methodology for AI-assisted software development.
+  </p>
+  <p class="text-sm text-gray-500 dark:text-gray-500 mb-10">
+    Also known as <em>MCP-Driven Development</em>, though the methodology is protocol-agnostic.
+  </p>
+
+  <div class="prose dark:prose-invert max-w-none mb-12">
+    <p>
+      AI delivers features faster than humans can comprehend. The system evolves
+      faster than anyone's mental model of it. Traditional quality practices
+      (TDD, code review, documentation) were designed for human-paced
+      development. They are necessary but insufficient.
+    </p>
+    <p>
+      This methodology adds layers that address the gaps. Six layers, adopted
+      incrementally. Each one motivated by the failure of the previous.
+    </p>
+  </div>
+
+  <div class="overflow-x-auto mb-12">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-gray-200 dark:border-gray-800">
+          <th class="text-left py-3 pr-4 font-medium">Layer</th>
+          <th class="text-left py-3 pr-4 font-medium">What</th>
+          <th class="text-left py-3 font-medium">Gap it fills</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-600 dark:text-gray-400">
+        <tr class="border-b border-gray-100 dark:border-gray-900">
+          <td class="py-3 pr-4 font-mono text-xs">0</td>
+          <td class="py-3 pr-4">Code</td>
+          <td class="py-3">The foundation</td>
+        </tr>
+        <tr class="border-b border-gray-100 dark:border-gray-900">
+          <td class="py-3 pr-4 font-mono text-xs">1</td>
+          <td class="py-3 pr-4">Observability</td>
+          <td class="py-3">"I can't see what happens inside"</td>
+        </tr>
+        <tr class="border-b border-gray-100 dark:border-gray-900">
+          <td class="py-3 pr-4 font-mono text-xs">2</td>
+          <td class="py-3 pr-4">Documentation</td>
+          <td class="py-3">"Nobody knows the philosophy"</td>
+        </tr>
+        <tr class="border-b border-gray-100 dark:border-gray-900">
+          <td class="py-3 pr-4 font-mono text-xs">3</td>
+          <td class="py-3 pr-4">AI Instructions</td>
+          <td class="py-3">"AI doesn't follow conventions even with docs"</td>
+        </tr>
+        <tr class="border-b border-gray-100 dark:border-gray-900">
+          <td class="py-3 pr-4 font-mono text-xs">4</td>
+          <td class="py-3 pr-4">Callable Surface</td>
+          <td class="py-3">"Nobody verifies the system works e2e"</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-mono text-xs">5</td>
+          <td class="py-3 pr-4">Journey Verification</td>
+          <td class="py-3">"Nobody checks quality from the user's perspective"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="space-y-3 mb-12">
+    <h2 class="text-xl font-semibold mb-4">Explore</h2>
+    <a href="/ai-driven-development/layers/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
+      <h3 class="font-medium">The Six Layers</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">How each layer earns its place through the failure of the previous one.</p>
+    </a>
+    <a href="/ai-driven-development/journeys/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
+      <h3 class="font-medium">Journey Verification</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Design journeys, walk the system, evaluate against criteria.</p>
+    </a>
+    <a href="/ai-driven-development/principles/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
+      <h3 class="font-medium">Principles</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Brief and alive. Structured for both humans and AI. Enforceable over advisory.</p>
+    </a>
+    <a href="/ai-driven-development/comparison/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
+      <h3 class="font-medium">Comparison</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">How this relates to TDD, BDD, SDD, and adjacent approaches.</p>
+    </a>
+    <a href="/ai-driven-development/open-problems/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
+      <h3 class="font-medium">Open Problems</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">What's unsolved. Contributions welcome.</p>
+    </a>
+  </nav>
+
+  <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg text-sm">
+    <p class="text-gray-600 dark:text-gray-400">
+      This is a living document. The full methodology, specs, and tooling live in the
+      <a href="https://github.com/GiviKDev/ai-driven-development" class="text-accent dark:text-accent-dark hover:underline">
+        ai-driven-development
+      </a> repository.
+    </p>
+  </div>
+</Base>

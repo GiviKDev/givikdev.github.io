@@ -61,6 +61,16 @@ public/            # static assets (favicon, images)
   about/index.astro). Folders only when there are
   child routes.
 
+## Workflow
+
+- Run `make pre-commit` before every commit.
+- Run `make build` to verify the site builds.
+- Use conventional commits (feat, fix, docs, chore,
+  content). Enforced by pre-commit hook.
+- Pre-commit hooks run markdownlint, yamllint,
+  trailing whitespace, and other checks
+  automatically.
+
 ## Page types
 
 - `.astro` files for layout-heavy pages and route

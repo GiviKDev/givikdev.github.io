@@ -22,7 +22,7 @@ it. If it's not, you just made it better.
 
 ## Project structure
 
-```
+```text
 src/
   blog/            # blog post .md files (collection)
   layouts/         # Astro layout components

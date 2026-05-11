@@ -16,8 +16,7 @@ description: 'Markdown formatting rules'
 - Use `-` for bullet lists. Use `1.` for ordered
   lists. Indent nested lists with two spaces.
 - Use fenced code blocks with language identifiers
-  (```csharp, ```json). Use ```text or no language
-  for pseudocode.
+  (`csharp`, `json`). Use `text` for pseudocode.
 
 ## Punctuation
 

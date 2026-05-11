@@ -8,23 +8,63 @@ description: "How AI-Driven Development relates to TDD, BDD, SDD, and adjacent a
 
 # Comparison
 
-Not a replacement for existing practices. A different scope.
+Not a replacement for existing practices. A different
+scope.
 
-| Dimension | TDD | BDD | SDD | This |
-|-----------|-----|-----|-----|------|
-| Verifies | Code units | User behavior | N/A (generates) | End-to-end arcs |
-| Oracle | Assertions | Acceptance tests | N/A | OTel traces + criteria |
-| Executed by | Developer | Test runner | AI agent | AI agent |
-| Direction | Test → Code | Behavior → Code | Spec → Code | Code → Walk → Verify |
-| Automated | Yes | Yes | N/A | Not yet |
+## Established Methodologies
 
-**Closest compound description:** AI-driven acceptance testing with distributed trace verification through the product's callable surface.
+**TDD** - complementary. TDD tests code units.
+Journeys test end-to-end arcs. TDD has automated
+regression, journeys currently do not. Use both.
 
-## Key Distinctions
+**BDD** - closest ancestor. BDD defines behavior
+in Given-When-Then format and automates as
+acceptance tests. This methodology borrows "define
+behavior from the user's perspective" but diverges
+in execution: BDD verifies the response, this also
+verifies the internal execution path via traces.
 
-- **vs TDD** - complementary. TDD tests code units. Journeys test end-to-end arcs. Use both.
-- **vs BDD** - closest ancestor. BDD verifies the response. This also verifies the internal execution path via traces.
-- **vs SDD** - opposite direction. SDD generates code from specs. This verifies running code through journeys.
+**ATDD** - adjacent. ATDD defines acceptance
+criteria before implementation. Evaluation criteria
+here serve the same purpose, but are checklists
+applied during walks with trace analysis as an
+additional verification dimension.
+
+**Exploratory Testing** - spiritual ancestor. A
+skilled tester explores the system using judgment.
+This methodology is exploratory testing where the
+explorer is an AI agent, the exploration follows
+a defined journey, and the judgment is replaced
+by human-defined criteria.
+
+## Adjacent Approaches
+
+**SDD (Spec-Driven Development)** - opposite
+direction. SDD workflow: Spec to Code. This
+methodology: Code to Walk to Verify. SDD is a code
+generation discipline. This is a code verification
+discipline. They can coexist.
+
+**Vibe Coding** - opposite end of the spectrum. AI
+generates code, developer accepts without thorough
+review. This methodology exists because vibe coding
+works, and that is the problem. These are not
+competing approaches: vibe coding describes how code
+gets written, this describes how code gets verified.
+
+## Positioning
+
+| Dimension | TDD | BDD | SDD | Vibe | This |
+|---|---|---|---|---|---|
+| Verifies | Code units | User behavior | N/A | N/A | End-to-end arcs |
+| Oracle | Assertions | Acceptance tests | N/A | Human intuition | OTel traces + criteria |
+| Executed by | Developer | Test runner | AI agent | AI agent | AI agent |
+| Direction | Test to Code | Behavior to Code | Spec to Code | Prompt to Code | Code to Walk to Verify |
+| Automated | Yes | Yes | N/A | N/A | Not yet |
+
+Closest compound description: AI-driven acceptance
+testing with distributed trace verification through
+the product's callable surface.
 
 ---
 

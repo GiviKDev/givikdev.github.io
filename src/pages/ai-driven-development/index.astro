@@ -13,14 +13,25 @@ import Base from "../../layouts/Base.astro";
 
   <div class="prose dark:prose-invert max-w-none mb-12">
     <p>
-      AI delivers features faster than humans can comprehend. The system evolves
-      faster than anyone's mental model of it. Traditional quality practices
-      (TDD, code review, documentation) were designed for human-paced
-      development. They are necessary but insufficient.
+      AI-assisted development delivers features at a rate that outpaces human
+      comprehension. You approve code you did not write, the tests pass, the
+      endpoints return 200. But your understanding of the system's behavior,
+      its edge cases, and its cross-module interactions degrades with every
+      feature shipped. The system evolves faster than your mental model of it.
     </p>
     <p>
-      This methodology adds layers that address the gaps. Six layers, adopted
-      incrementally. Each one motivated by the failure of the previous.
+      This gap is invisible until something breaks. A handler loads the same
+      entity three times because nobody checked the execution trace. An async
+      consumer silently fails while the endpoint returns success. The API schema
+      marks optional fields as required. Unit tests do not catch these. Code
+      review does not catch these. Only exercising the system end to end and
+      inspecting the distributed trace reveals them.
+    </p>
+    <p>
+      Traditional quality practices (TDD, code review, documentation) were
+      designed for human-paced development. They are necessary but insufficient.
+      This methodology adds six layers that address what they miss, adopted
+      incrementally, each motivated by the failure of the previous one.
     </p>
   </div>
 

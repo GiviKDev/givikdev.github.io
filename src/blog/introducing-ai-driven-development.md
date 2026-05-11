@@ -1,7 +1,7 @@
 ---
 title: "Introducing AI-Driven Development"
 description: "A quality methodology for AI-assisted software development. Six layers from code to journey verification."
-pubDate: 2025-05-09
+pubDate: 2026-05-12
 ---
 
 AI generates code faster than anyone can verify it. Tests pass, endpoints return 200, but nobody walks the user journey end to end. The system evolves faster than anyone's mental model of it.

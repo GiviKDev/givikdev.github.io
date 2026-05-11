@@ -4,7 +4,7 @@ title: "Your AI Agent Passed All Tests.
 description: "Tests verify outputs.
   Traces verify behavior. These are not
   the same thing."
-pubDate: 2025-05-09
+pubDate: 2026-05-12
 ---
 
 Tests confirm that functions return expected

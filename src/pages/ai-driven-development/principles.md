@@ -35,6 +35,21 @@ If a rule matters, enforce it. Advisory < Instruction
 < Build rule < Runtime check. Move rules up the
 enforcement ladder whenever possible.
 
+Concrete example with `Guid.CreateVersion7()` vs
+`Guid.NewGuid()`:
+
+- **Advisory**: a doc says "prefer
+  `Guid.CreateVersion7()`." AI follows this
+  sometimes.
+- **Instruction**: an `.instructions.md` file with
+  `applyTo: '**/*.cs'` says "Use
+  `Guid.CreateVersion7()`. `Guid.NewGuid()` is
+  wrong." AI follows this every time the instruction
+  is loaded.
+- **Build rule**: an analyzer that fails on
+  `Guid.NewGuid()`. AI cannot produce code that
+  violates this.
+
 ## Tooling as Infrastructure
 
 Every raw CLI command is an opportunity for error.

@@ -52,6 +52,14 @@ works, and that is the problem. These are not
 competing approaches: vibe coding describes how code
 gets written, this describes how code gets verified.
 
+The research supports the need: CodeRabbit found
+AI co-authored code has 1.7x more major issues.
+Veracode found AI-generated code security has not
+improved despite functionality gains. METR found
+experienced developers are 19% slower with AI tools
+while believing they are faster. A verification
+discipline is not optional.
+
 ## Positioning
 
 | Dimension | TDD | BDD | SDD | Vibe | This |

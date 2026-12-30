@@ -6,7 +6,7 @@ description: "Givi Kesanashvili works on production AI platforms and developer t
 
 # About
 
-I'm Givi Kesanashvili, a principal engineer and AI architect based in Georgia.
+I'm Givi Kesanashvili, a principal platform engineer and AI architect in Tbilisi, Georgia.
 I taught myself to program and started working professionally in 2014.
 My first applications used HTML and JavaScript. I moved into PHP and then
 .NET, and today I work across application code, cloud infrastructure and
@@ -14,10 +14,17 @@ delivery systems.
 
 ## What I work on
 
-I design and build multi-tenant AI platforms with Microsoft Foundry and
-Amazon Bedrock AgentCore. That includes knowledge ingestion, retrieval,
-agent tools, access controls, evaluation and observability. I work with
-.NET, TypeScript, Terraform and Kubernetes.
+I build multi-tenant AI applications in .NET and TypeScript.
+On Azure I set up Foundry resources, projects and tools, then
+connect document ingestion and hybrid search to the application.
+On AWS I work with Bedrock AgentCore and maintain a registry
+for agents, MCP servers, tools, skills and plugins.
+
+I also own the delivery path. That includes Terraform modules,
+Kubernetes workloads, GitHub Actions runners and release rules.
+On one platform, automating deployments helped us move from
+monthly releases to daily ones. A deployment that used to take
+three to five hours now takes about 15 to 20 minutes.
 
 One of my favorite design questions is what happens when a request
 succeeds but the work fails. An API can accept a document immediately.

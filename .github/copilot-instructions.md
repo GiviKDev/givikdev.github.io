@@ -63,8 +63,8 @@ public/            # static assets (favicon, images)
 
 ## Workflow
 
-- Run `make pre-commit` before every commit.
-- Run `make build` to verify the site builds.
+- Run `mise run check` before every commit.
+- Run `mise run build` to verify the site builds.
 - Use conventional commits (feat, fix, docs, chore,
   content). Enforced by pre-commit hook.
 - Pre-commit hooks run markdownlint, yamllint,

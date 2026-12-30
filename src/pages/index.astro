@@ -4,106 +4,125 @@ import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
+  .slice(0, 4);
+const date = new Intl.DateTimeFormat("en-GB", {
+  year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
+});
 ---
 
 <Base
   title="Givi Kesanashvili | Principal Platform Engineer and AI Architect"
-  description="Hands-on AI architecture, platform engineering, and AI-native software delivery. Open-source projects and technical writing by Givi Kesanashvili."
+  description="How I build and operate AI platforms on Azure and AWS. Engineering notes, open-source tools and decisions from production."
 >
-  <section class="border-b border-gray-200 dark:border-gray-800 pb-12 mb-12">
-    <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-4">
-      Givi Kesanashvili · Georgia
+  <header class="intro">
+    <p class="label">Tbilisi, Georgia</p>
+    <h1>Givi Kesanashvili</h1>
+    <p class="role">Principal Platform Engineer &amp; AI Architect</p>
+    <p class="summary">
+      I build AI platforms on Azure and AWS. I work on the code behind an
+      agent’s tools, the permissions that limit what it can do, and the
+      infrastructure that lets teams deploy and observe it.
     </p>
-    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-5">
-      Principal Platform Engineer &amp; AI Architect
-    </h1>
-    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
-      I build AI platforms on Azure and AWS. I work on the parts users see,
-      like retrieval and tool calls, and the infrastructure that keeps each
-      tenant’s data isolated.
-    </p>
-    <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
-      I also build the tools teams use to ship changes. A question I keep
-      coming back to is how to make the same engineering rule hold across
-      repositories, whether a developer or an agent wrote the code.
-    </p>
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="/projects/" class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-950 dark:hover:bg-gray-300">
-        Explore projects
-      </a>
-      <a href="https://github.com/GiviKDev" class="inline-flex items-center rounded-md border border-gray-300 px-4 py-2.5 text-sm font-medium hover:border-accent dark:border-gray-700 dark:hover:border-accent-dark">
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/givikesanashvili/" class="inline-flex items-center rounded-md border border-gray-300 px-4 py-2.5 text-sm font-medium hover:border-accent dark:border-gray-700 dark:hover:border-accent-dark">
-        LinkedIn
-      </a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/givikesanashvili/">LinkedIn ↗</a>
+      <a href="https://github.com/GiviKDev">GitHub ↗</a>
+      <a href="/about/">About me</a>
     </div>
-  </section>
+  </header>
 
-  <section class="mb-14" aria-labelledby="work">
-    <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-      <h2 id="work" class="text-2xl font-semibold tracking-tight">Open-source projects</h2>
-      <a href="/projects/" class="text-sm font-medium text-accent dark:text-accent-dark hover:underline">
-        All project details
-      </a>
-    </div>
-    <div class="grid gap-4 sm:grid-cols-2">
-      <article class="p-5 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col">
-        <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">Repository governance · Runtime verification</p>
-        <h3 class="text-lg font-semibold">Engineering Harness</h3>
-        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-2 mb-5 flex-1">
-          How to version repository settings, enforce shared checks and
-          verify a user journey all the way through an asynchronous worker.
-        </p>
-        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-          <a href="/ai-driven-development/" class="text-accent dark:text-accent-dark hover:underline">Read the approach</a>
-          <a href="https://github.com/GiviKDev/engineering-harness" class="hover:underline">Source</a>
-        </div>
-      </article>
-      <article class="p-5 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col">
-        <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">.NET library · NuGet</p>
-        <h3 class="text-lg font-semibold">GiviKDev.OAuth</h3>
-        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-2 mb-5 flex-1">
-          An OAuth facade for ASP.NET Core that bridges MCP clients and
-          enterprise identity providers while keeping token issuance
-          and validation outside the facade.
-        </p>
-        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-          <a href="https://github.com/GiviKDev/oauth" class="text-accent dark:text-accent-dark hover:underline">Source and documentation</a>
-          <a href="https://www.nuget.org/packages/GiviKDev.OAuth" class="hover:underline">NuGet</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  {posts.length > 0 && (
-    <section aria-labelledby="writing">
-      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-        <h2 id="writing" class="text-2xl font-semibold tracking-tight">Recent writing</h2>
-        <a href="/blog/" class="text-sm font-medium text-accent dark:text-accent-dark hover:underline">All posts</a>
+  <section>
+    <h2>Decisions from production</h2>
+    <dl>
+      <div>
+        <dt>Tenant provisioning</dt>
+        <dd>I moved infrastructure and deployment workflows into one repository
+          and automated onboarding with Terraform. Setting up a tenant went from
+          two to three weeks to about 15 minutes. Each new tenant now adds only
+          usage-based costs.</dd>
       </div>
-      <ul class="space-y-4">
-        {posts.map((post) => (
-          <li>
-            <a href={`/blog/${post.id}/`} class="group block">
-              <time
-                datetime={post.data.pubDate.toISOString()}
-                class="text-sm text-gray-500 dark:text-gray-500"
-              >
-                {post.data.pubDate.toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
-              </time>
-              <h3 class="font-medium group-hover:text-accent dark:group-hover:text-accent-dark">
-                {post.data.title}
-              </h3>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+      <div>
+        <dt>Agent observability</dt>
+        <dd>I built a highly available Langfuse deployment with ClickHouse,
+          then led the move to Amazon Bedrock AgentCore Observability.
+          The hard part was deciding which questions engineers still needed
+          to answer from a trace. <a href="/blog/agent-trace-migration/">Read my migration checklist</a></dd>
+      </div>
+      <div>
+        <dt>Delivery standards</dt>
+        <dd>I worked with seven teams across about 30 repositories on versioning,
+          CI checks and release rules. A build produces one artifact that moves
+          through environments. Teams can add checks for their own services.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Open source</h2>
+    <div class="projects">
+      <a href="/projects/#ai-driven-development">
+        <span class="label">Repository policy</span>
+        <strong>Engineering Harness →</strong>
+        Detect when a check runs in CI but no longer blocks a merge.
+      </a>
+      <a href="/projects/#oauth">
+        <span class="label">ASP.NET Core</span>
+        <strong>GiviKDev.OAuth →</strong>
+        Connect MCP clients to an identity provider that requires preregistered clients.
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Engineering notes</h2>
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`}>
+            <time datetime={post.data.pubDate.toISOString()}>{date.format(post.data.pubDate)}</time>
+            <span>{post.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
+
+<style>
+  .intro, section {
+    --ink: #11283d;
+    --sub: #41576b;
+    --rule: #d8e2e8;
+    --accent: #08695f;
+    --wash: #f3f8f8;
+    color: var(--ink);
+  }
+  :global(.dark) :is(.intro, section) {
+    --ink: #f0f6fa;
+    --sub: #b1c5d7;
+    --rule: #283949;
+    --accent: #68e4cc;
+    --wash: #101f2d;
+  }
+  .label, time { font: 500 .8rem/1.5 var(--font-mono); color: var(--accent); }
+  .label { letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(1.75rem, 7vw, 4rem); font-weight: 730; letter-spacing: -.05em; line-height: 1.08; margin: .75rem 0; }
+  .role { font-size: clamp(1.1rem, 3vw, 1.55rem); font-weight: 550; }
+  .summary, dd, .projects a { color: var(--sub); line-height: 1.7; }
+  .summary { font-size: 1.1rem; max-width: 65ch; margin: 1.15rem 0; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .links a, dd a { color: var(--accent); font-weight: 600; }
+  a:hover, .projects a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+  section { margin-top: 2.8rem; border-top: 1px solid var(--rule); padding-top: 1.7rem; }
+  h2 { font-size: 1.45rem; font-weight: 670; letter-spacing: -.025em; margin-bottom: 1.2rem; }
+  dl div, li a, .projects { display: grid; gap: .35rem; }
+  dl div + div { margin-top: 1.25rem; }
+  dt, strong { font-weight: 650; }
+  .projects { gap: 1rem; }
+  .projects a { background: var(--wash); border-radius: .6rem; padding: 1.25rem; text-decoration: none; }
+  strong { display: block; margin: .25rem 0; color: var(--ink); font-size: 1.12rem; }
+  li a { padding: .7rem 0; align-items: baseline; }
+  @media (min-width: 42rem) {
+    dl div, li a { grid-template-columns: 12rem 1fr; gap: 1.25rem; }
+    .projects { grid-template-columns: 1fr 1fr; }
+  }
+</style>

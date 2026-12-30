@@ -4,6 +4,9 @@ description: "A quality methodology for AI-assisted software development. Six la
 pubDate: 2026-05-12
 ---
 
+The project is now called [Engineering Harness](/ai-driven-development/).
+The original article below describes how it started.
+
 I build software with AI agents. Code ships fast.
 Faster than I can verify it.
 

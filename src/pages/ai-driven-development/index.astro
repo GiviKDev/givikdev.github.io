@@ -23,6 +23,20 @@ import Base from "../../layouts/Base.astro";
       the service repository. Compare the combined requirements with the
       effective rules on the target branch. Preserve stricter local rules.
     </p>
+    <h2>Try a policy change locally</h2>
+    <p>
+      In a checkout of <a href="https://github.com/GiviKDev/engineering-harness/tree/main/harness">Engineering Harness</a>,
+      compare the sample search repository with its declared baseline.
+      This reads three local JSON files and needs no GitHub credentials.
+    </p>
+    <pre><code>node harness/check.mjs harness/baseline.json harness/repository.json harness/drift.json</code></pre>
+    <p>
+      Expect a failing exit code. The sample allows one review instead of two,
+      omits the tenant isolation check and leaves production unprotected.
+      Correct those three settings in <code>drift.json</code> and run the
+      command again. Keep the extra accessibility check. A repository can
+      enforce stricter rules than the baseline.
+    </p>
     <h2>Check the outcome</h2>
     <p>
       A green build tells us very little about a specific document upload.

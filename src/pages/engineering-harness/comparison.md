@@ -4,8 +4,6 @@ title: "Choosing a check | Engineering Harness"
 description: "When to use a unit test, contract test, repository policy check or an end-to-end journey."
 ---
 
-[← Engineering Harness](/engineering-harness/)
-
 # Choosing a check
 
 I use the smallest check that can catch a particular failure.

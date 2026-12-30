@@ -15,7 +15,8 @@ const { Content } = await render(post);
 ---
 
 <Base title={`${post.data.title} - GiviKDev`} description={post.data.description}>
-  <article>
+  <article class="reading">
+    <a href="/blog/" class="back-link">← All notes</a>
     <header class="mb-8">
       <time
         datetime={post.data.pubDate.toISOString()}

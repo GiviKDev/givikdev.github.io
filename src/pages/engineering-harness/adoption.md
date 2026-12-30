@@ -4,8 +4,6 @@ title: "Adoption guide | Engineering Harness"
 description: "Start with one check in one repository, test it against real settings and roll it out without weakening stricter local rules."
 ---
 
-[← Engineering Harness](/engineering-harness/)
-
 # Start with one repository
 
 Pick a check the team already depends on. For a search
@@ -18,7 +16,7 @@ what should happen when that check fails or never runs.
    isolation check in separate files.
 2. Obtain a read-only snapshot of effective rules for the
    target repository and branch. Record when it was taken.
-3. Run the [offline comparison](/engineering-harness/).
+3. Run the [offline comparison](/engineering-harness/repository-as-code/).
    The example accepts JSON fixtures. It does not connect
    to GitHub or change a live repository.
 4. Inspect unexpected differences with the service owner.

@@ -4,8 +4,6 @@ title: "Observability | Engineering Harness"
 description: "How to use trace evidence to investigate code paths, test fixes and separate a workflow failure from a telemetry gap."
 ---
 
-[← Engineering Harness](/engineering-harness/)
-
 # Observability
 
 I start with a user action and follow the work it triggered.

@@ -1,5 +1,6 @@
 ---
 import Base from "./Base.astro";
+import { root, groups, chapters } from "../guide";
 
 interface Props {
   frontmatter?: { title: string; description?: string };
@@ -8,10 +9,46 @@ interface Props {
 }
 
 const { title, description } = Astro.props.frontmatter ?? Astro.props;
+const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
+const index = chapters.findIndex(([id]) => id === slug);
+const link = (chapter?: string[]) => chapter ? root + chapter[0] + "/" : root;
+const previous = chapters[index - 1];
+const next = chapters[index + 1];
 ---
 
 <Base title={title ?? "Givi Kesanashvili"} description={description}>
-  <div class="prose dark:prose-invert max-w-none">
-    <slot />
-  </div>
+  {index < 0 ? (
+    <article class="reading prose dark:prose-invert"><slot /></article>
+  ) : (
+    <div class="manual">
+      <aside>
+        <details class="guide-menu" open>
+          <summary>Guide contents</summary>
+          <nav aria-label="Engineering Harness">
+            <a href={root}>Overview</a>
+            {groups.map(group => (
+              <section>
+                <h2 class="kicker">{group.title}</h2>
+                {group.items.map(item => (
+                  <a href={link(item)} aria-current={slug === item[0] ? "page" : undefined}>{item[1]}</a>
+                ))}
+              </section>
+            ))}
+          </nav>
+        </details>
+      </aside>
+      <div class="min-w-0">
+        <article class="prose dark:prose-invert"><slot /></article>
+        <nav class="turn-page" aria-label="Chapter navigation">
+          <a href={link(previous)}><small>← Previous</small>{previous?.[1] ?? "Overview"}</a>
+          <a href={link(next)}><small>{next ? "Next →" : "Back to ↑"}</small>{next?.[1] ?? "Overview"}</a>
+        </nav>
+      </div>
+    </div>
+  )}
 </Base>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".guide-menu");
+  if (menu && window.matchMedia("(max-width: 47.99rem)").matches) menu.open = false;
+</script>

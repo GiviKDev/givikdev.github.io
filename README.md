@@ -7,6 +7,18 @@ platform engineering, and AI-native software delivery. Built with
 [Tailwind CSS](https://tailwindcss.com/), deployed
 to [GitHub Pages](https://givikdev.github.io).
 
+## How I work
+
+[Engineering Harness](https://givikdev.github.io/engineering-harness/)
+connects the design decisions, repository policy and
+runtime verification behind these projects. Start with
+[working principles](src/pages/engineering-harness/principles.md),
+then try the [repository comparison](src/pages/engineering-harness/repository-as-code.md).
+
+The [guide index](src/guide.ts) controls the overview,
+sidebar and chapter order. Each slug maps to a Markdown
+page in `src/pages/engineering-harness/`.
+
 ## Read the articles
 
 - [Five reads for five search results](src/blog/batching-rag-metadata.md)

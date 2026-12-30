@@ -1,71 +1,32 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Principles - AI-Driven Development"
+title: "Principles - Engineering Harness"
 description: "Design principles for documentation, instructions, and verification in AI-assisted projects."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Principles
 
-## Brief and Alive
+## From guidance to a required check
 
-Documentation must be short enough to read in one
-sitting and current enough to be trusted. When the
-system changes, the doc is replaced, not appended.
-No historical backfill.
+Suppose a team wants to use `Guid.CreateVersion7()`
+for new identifiers. Write down why the choice matters
+and which components it applies to. An instruction
+helps a developer or agent choose the right API.
 
-## Structured for Both Humans and AI
+An analyzer can detect calls to `Guid.NewGuid()`.
+Run it locally for quick feedback and in CI for every
+relevant change. To verify enforcement, open a test
+pull request with the forbidden call. Check both that
+the job fails and that the failure blocks merging.
 
-Numbered folders, README indexes, one concept per
-file. AI reads the README, identifies the relevant
-file, and loads only that file. Small files load
-into AI context entirely. Large files get truncated.
+## Check what actually ran
 
-## Opinionated, Not Neutral
+A successful upload says the service accepted a file.
+It tells you little about whether the indexing worker
+finished. Search for the document, check the worker
+trace and record any missing evidence. A sampled trace
+can leave part of the journey unverified.
 
-"Use X. Y is wrong because Z." Actionable.
-"Consider X or Y depending on your needs." AI
-picks arbitrarily. Every doc and instruction should
-have a clear recommendation.
-
-## Enforceable Over Advisory
-
-If a rule matters, enforce it. Advisory < Instruction
-< Build rule < Runtime check. Move rules up the
-enforcement ladder whenever possible.
-
-Concrete example with `Guid.CreateVersion7()` vs
-`Guid.NewGuid()`:
-
-- **Advisory**: a doc says "prefer
-  `Guid.CreateVersion7()`." AI follows this
-  sometimes.
-- **Instruction**: an `.instructions.md` file with
-  `applyTo: '**/*.cs'` says "Use
-  `Guid.CreateVersion7()`. `Guid.NewGuid()` is
-  wrong." AI follows this every time the instruction
-  is loaded.
-- **Build rule**: an analyzer that fails on
-  `Guid.NewGuid()`. AI cannot produce code that
-  violates this.
-
-## Tooling as Infrastructure
-
-Every raw CLI command is an opportunity for error.
-Wrap multi-step operations into single make targets.
-Pre-commit hooks run quality checks automatically.
-AI operates inside a well-defined toolbox. The
-developer defines the toolbox.
-
-## Verification Over Trust
-
-A passing test does not mean the system works. A
-successful HTTP response does not mean the internals
-are correct. The trace is the truth. Human-defined
-criteria with binary outcomes replace subjective
-AI scoring.
-
----
-
-[Read the full principles →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/002-principles.md)
+[Read the full principles →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/practices/002-principles.md)

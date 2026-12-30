@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Glossary - AI-Driven Development"
-description: "Key terms used in the AI-Driven Development methodology."
+title: "Glossary - Engineering Harness"
+description: "Key terms used in the Engineering Harness methodology."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Glossary
 
@@ -72,4 +72,4 @@ failures based on internal context.
 
 ---
 
-[Full glossary →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/011-glossary.md)
+[Full glossary →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/practices/015-glossary.md)

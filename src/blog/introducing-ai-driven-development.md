@@ -56,7 +56,7 @@ to any specific AI tool or protocol. It is a way
 of working with AI that keeps verification ahead
 of generation.
 
-Read the full methodology in the
-[AI-Driven Development](/ai-driven-development/)
+Read the current guide in the
+[Engineering Harness](/ai-driven-development/)
 section, or the
-[source documentation](https://github.com/GiviKDev/ai-driven-development).
+[source documentation](https://github.com/GiviKDev/engineering-harness).

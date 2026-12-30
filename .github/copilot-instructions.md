@@ -82,9 +82,9 @@ public/            # static assets (favicon, images)
 
 ## Related repos
 
-- `ai-driven-development` - methodology docs, specs,
-  tooling. The blog's AI-Driven Development section
-  summarizes and links to this repo.
+- `engineering-harness` contains the policy example and
+  verification methods. Keep the published article URLs
+  under `/ai-driven-development/` stable.
 - `oauth` - OAuth 2.1 facade for ASP.NET Core.
   Bridges MCP servers with enterprise identity
   providers. Related to the methodology's Layer 4

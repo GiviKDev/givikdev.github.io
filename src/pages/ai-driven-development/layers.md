@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "The Six Layers - AI-Driven Development"
+title: "The Six Layers - Engineering Harness"
 description: "How each layer earns its place through the failure of the previous one."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # The Six Layers
 
@@ -85,4 +85,4 @@ no subjective scoring.
 
 ---
 
-[Read the full narrative →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/003-layers.md) The day-by-day evolution of each layer, told through a real project.
+[See how verification fits into the engineering harness →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/harness.md)

@@ -78,4 +78,4 @@ and code review alone.
 I wrote more about this in the
 [AI-Driven Development](/ai-driven-development/)
 section and in the
-[methodology repo](https://github.com/GiviKDev/ai-driven-development).
+[methodology repo](https://github.com/GiviKDev/engineering-harness).

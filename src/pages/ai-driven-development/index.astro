@@ -3,84 +3,44 @@ import Base from "../../layouts/Base.astro";
 ---
 
 <Base
-  title="AI-Driven Development - GiviKDev"
-  description="A quality methodology for AI-assisted software development. Six layers, adopted incrementally."
+  title="Engineering Harness | Givi Kesanashvili"
+  description="How repository rules, CI checks and runtime evidence fit together in AI-assisted engineering."
 >
-  <h1 class="text-3xl font-bold mb-4">AI-Driven Development</h1>
-  <p class="text-lg text-gray-600 dark:text-gray-400 mb-10">
-    A quality methodology for AI-assisted software development.
-  </p>
-
+  <h1 class="text-3xl font-bold mb-4">Engineering Harness</h1>
   <div class="prose dark:prose-invert max-w-none mb-12">
+    <p class="lead">If a required check disappeared tonight, how would your team find out?</p>
     <p>
-      AI-assisted development delivers features at a rate that outpaces human
-      comprehension. You approve code you did not write, the tests pass, the
-      endpoints return 200. But your understanding of the system's behavior,
-      its edge cases, and its cross-module interactions degrades with every
-      feature shipped. The system evolves faster than your mental model of it.
+      A workflow can still run and show a green check after someone removes
+      it from branch protection. The next red build is when you discover
+      that merging is still possible. I treat the repository settings as
+      part of the software we ship.
+    </p>
+    <h2>Agree on the minimum</h2>
+    <p>
+      Suppose every service must pass a build and a dependency check.
+      A search service also needs a tenant isolation test. Put the common
+      requirements in a versioned baseline and keep the isolation test in
+      the service repository. Compare the combined requirements with the
+      effective rules on the target branch. Preserve stricter local rules.
+    </p>
+    <h2>Check the outcome</h2>
+    <p>
+      A green build tells us very little about a specific document upload.
+      To verify that journey, upload a document, wait for the indexing worker,
+      search from the original tenant and repeat from a second tenant.
+      The first search must find the document. The second must not.
+      If the worker trace is missing, record that gap separately.
     </p>
     <p>
-      This gap is invisible until something breaks. A handler loads the same
-      entity three times because nobody checked the execution trace. An async
-      consumer silently fails while the endpoint returns success. The API schema
-      marks optional fields as required. Unit tests do not catch these. Code
-      review does not catch these. Only exercising the system end to end and
-      inspecting the distributed trace reveals them.
+      The <a href="https://github.com/GiviKDev/ai-driven-development">project repository</a>
+      contains the engineering practices and a
+      <a href="https://github.com/GiviKDev/ai-driven-development/tree/main/plugins/journey-verification">journey verification plugin</a>.
+      The following articles cover the verification side of the harness.
     </p>
-    <p>
-      Traditional quality practices (TDD, code review, documentation) were
-      designed for human-paced development. They are necessary but insufficient.
-      This methodology adds six layers that address what they miss, adopted
-      incrementally, each motivated by the failure of the previous one.
-    </p>
-  </div>
-
-  <div class="overflow-x-auto mb-12">
-    <table class="w-full text-sm">
-      <thead>
-        <tr class="border-b border-gray-200 dark:border-gray-800">
-          <th class="text-left py-3 pr-4 font-medium">Layer</th>
-          <th class="text-left py-3 pr-4 font-medium">What</th>
-          <th class="text-left py-3 font-medium">Gap it fills</th>
-        </tr>
-      </thead>
-      <tbody class="text-gray-600 dark:text-gray-400">
-        <tr class="border-b border-gray-100 dark:border-gray-900">
-          <td class="py-3 pr-4 font-mono text-xs">0</td>
-          <td class="py-3 pr-4">Code</td>
-          <td class="py-3">The foundation</td>
-        </tr>
-        <tr class="border-b border-gray-100 dark:border-gray-900">
-          <td class="py-3 pr-4 font-mono text-xs">1</td>
-          <td class="py-3 pr-4">Observability</td>
-          <td class="py-3">"I can't see what happens inside"</td>
-        </tr>
-        <tr class="border-b border-gray-100 dark:border-gray-900">
-          <td class="py-3 pr-4 font-mono text-xs">2</td>
-          <td class="py-3 pr-4">Documentation</td>
-          <td class="py-3">"Nobody knows the philosophy"</td>
-        </tr>
-        <tr class="border-b border-gray-100 dark:border-gray-900">
-          <td class="py-3 pr-4 font-mono text-xs">3</td>
-          <td class="py-3 pr-4">AI Instructions</td>
-          <td class="py-3">"AI doesn't follow conventions even with docs"</td>
-        </tr>
-        <tr class="border-b border-gray-100 dark:border-gray-900">
-          <td class="py-3 pr-4 font-mono text-xs">4</td>
-          <td class="py-3 pr-4">Callable Surface</td>
-          <td class="py-3">"Nobody verifies the system works e2e"</td>
-        </tr>
-        <tr>
-          <td class="py-3 pr-4 font-mono text-xs">5</td>
-          <td class="py-3 pr-4">Journey Verification</td>
-          <td class="py-3">"Nobody checks quality from the user's perspective"</td>
-        </tr>
-      </tbody>
-    </table>
   </div>
 
   <nav class="space-y-3 mb-12">
-    <h2 class="text-xl font-semibold mb-4">Explore</h2>
+    <h2 class="text-xl font-semibold mb-4">Verification notes</h2>
     <a href="/ai-driven-development/layers/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
       <h3 class="font-medium">The Six Layers</h3>
       <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">How each layer earns its place through the failure of the previous one.</p>
@@ -111,26 +71,7 @@ import Base from "../../layouts/Base.astro";
     </a>
     <a href="/ai-driven-development/glossary/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
       <h3 class="font-medium">Glossary</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Key terms: journeys, walks, traces, criteria.</p>
+      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Definitions of journeys, walks, traces and criteria.</p>
     </a>
   </nav>
-
-  <div class="prose dark:prose-invert max-w-none mb-12">
-    <h2>Plugin</h2>
-    <p>
-      The repo includes a cross-tool plugin for Copilot and Claude Code with
-      skills for walking journeys, evaluating criteria, designing journeys, and
-      analyzing traces. Install instructions are in the
-      <a href="https://github.com/GiviKDev/ai-driven-development#plugin">repository README</a>.
-    </p>
-  </div>
-
-  <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg text-sm">
-    <p class="text-gray-600 dark:text-gray-400">
-      This is a living document. The full methodology, specs, and tooling live in the
-      <a href="https://github.com/GiviKDev/ai-driven-development" class="text-accent dark:text-accent-dark hover:underline">
-        ai-driven-development
-      </a> repository.
-    </p>
-  </div>
 </Base>

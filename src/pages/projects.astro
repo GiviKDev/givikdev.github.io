@@ -2,39 +2,104 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Projects - GiviKDev" description="Open source projects by Givi Kesanashvili.">
-  <h1 class="text-3xl font-bold mb-8">Projects</h1>
+<Base
+  title="Projects | Givi Kesanashvili"
+  description="Open-source engineering projects in AI-native software delivery and MCP authentication."
+>
+  <header class="mb-10">
+    <h1 class="text-4xl font-bold tracking-tight mb-4">Open-source projects</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+      Two projects about where to enforce a rule and how to tell whether it worked.
+    </p>
+  </header>
 
-  <div class="space-y-6">
-    <a
-      href="https://github.com/GiviKDev/ai-driven-development"
-      class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
-    >
-      <h2 class="text-lg font-semibold">ai-driven-development</h2>
-      <p class="text-gray-600 dark:text-gray-400 mt-1">
-        A quality methodology for AI-assisted software development. Six layers
-        from code to journey verification. Open source, CC BY 4.0.
-      </p>
-    </a>
+  <div class="space-y-8">
+    <article id="ai-driven-development" class="rounded-xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
+      <header class="mb-6">
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Engineering practices · CC BY 4.0</p>
+        <h2 class="text-2xl font-semibold tracking-tight">Engineering Harness</h2>
+        <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-400">
+          How can teams share engineering standards while choosing their own tools?
+        </p>
+      </header>
+      <dl class="space-y-5">
+        <div>
+          <dt class="font-semibold mb-1">Problem</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            A team can copy a workflow and still leave merging unprotected.
+            The workflow may run on every pull request without being required.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold mb-1">Approach</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Version the minimum checks, let each repository add its own
+            constraints and compare the result with effective settings.
+            Test runtime behavior separately by following a user journey.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold mb-1">Current implementation</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            The journey verification plugin includes four skills and an agent.
+            They guide a walk through the application, comparing responses
+            and trace evidence against explicit criteria.
+          </dd>
+        </div>
+      </dl>
+      <div class="mt-6 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+        <a href="/ai-driven-development/" class="text-accent dark:text-accent-dark hover:underline">Overview</a>
+        <a href="https://github.com/GiviKDev/ai-driven-development" class="hover:underline">Repository</a>
+        <a href="https://github.com/GiviKDev/ai-driven-development/tree/main/plugins/journey-verification" class="hover:underline">Plugin</a>
+        <a href="https://github.com/GiviKDev/ai-driven-development/tree/main/docs/methods/journey-verification" class="hover:underline">Verification spec</a>
+        <a href="https://github.com/GiviKDev/ai-driven-development/blob/main/docs/practices/017-roadmap.md" class="hover:underline">Roadmap and limits</a>
+      </div>
+    </article>
 
-    <a
-      href="https://github.com/GiviKDev/oauth"
-      class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
-    >
-      <h2 class="text-lg font-semibold">GiviKDev.OAuth</h2>
-      <p class="text-gray-600 dark:text-gray-400 mt-1">
-        OAuth 2.1 facade for ASP.NET Core. Bridges MCP servers with enterprise
-        identity providers that don't support the full OAuth stack MCP requires.
-      </p>
-    </a>
-
-    <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-lg">
-      <h2 class="text-lg font-semibold">AI-Driven Development Plugin</h2>
-      <p class="text-gray-600 dark:text-gray-400 mt-1">
-        Cross-tool plugin for Copilot and Claude Code. Skills for walking
-        journeys, evaluating criteria, designing journeys, and analyzing traces.
-        Part of the <a href="https://github.com/GiviKDev/ai-driven-development" class="text-accent dark:text-accent-dark hover:underline">ai-driven-development</a> repo.
-      </p>
-    </div>
+    <article id="oauth" class="rounded-xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
+      <header class="mb-6">
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">ASP.NET Core · NuGet · MIT</p>
+        <h2 class="text-2xl font-semibold tracking-tight">GiviKDev.OAuth</h2>
+        <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-400">
+          An OAuth 2.1 facade for ASP.NET Core that bridges MCP servers with
+          enterprise identity providers that lack compatible discovery,
+          registration, or resource-indicator behaviour.
+        </p>
+      </header>
+      <dl class="space-y-5">
+        <div>
+          <dt class="font-semibold mb-1">Problem</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            An MCP client may expect dynamic registration when its identity
+            provider only accepts previously registered clients.
+            Reimplementing identity management creates unnecessary risk.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold mb-1">Approach</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Compose a core proxy with MCP metadata support and an Entra adapter.
+            Keep token issuance with the upstream identity provider and
+            token validation with the resource server. The registration facade
+            returns a preconfigured client identifier.
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold mb-1">Implementation and evidence</dt>
+          <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            Three composable NuGet packages, endpoint handler interfaces,
+            architecture and scope documentation, automated test projects,
+            and a published security policy.
+          </dd>
+        </div>
+      </dl>
+      <div class="mt-6 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+        <a href="https://github.com/GiviKDev/oauth" class="text-accent dark:text-accent-dark hover:underline">Repository</a>
+        <a href="https://www.nuget.org/packages/GiviKDev.OAuth" class="hover:underline">NuGet</a>
+        <a href="https://github.com/GiviKDev/oauth/blob/main/docs/005-architecture.md" class="hover:underline">Architecture</a>
+        <a href="https://github.com/GiviKDev/oauth/blob/main/docs/003-scope.md" class="hover:underline">Scope and boundaries</a>
+        <a href="https://github.com/GiviKDev/oauth/tree/main/tests" class="hover:underline">Tests</a>
+      </div>
+    </article>
   </div>
 </Base>

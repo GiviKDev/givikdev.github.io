@@ -1,0 +1,21 @@
+[tools]
+node = "26.15.1"
+pnpm = "12.31.0"
+prek = "0.6.2"
+
+[tasks.setup]
+description = "Install site dependencies and Git hooks"
+run = ["pnpm install --frozen-lockfile", "prek install --hook-type pre-commit --hook-type commit-msg"]
+
+[tasks.dev]
+run = "pnpm dev"
+
+[tasks.build]
+run = "pnpm build"
+
+[tasks.preview]
+run = "pnpm preview"
+
+[tasks.check]
+description = "Run the repository checks and build the static site"
+run = ["prek run --all-files", "pnpm build"]

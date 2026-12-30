@@ -1,8 +1,7 @@
 ---
 layout: ../../layouts/Prose.astro
 title: "Adoption Guide - Engineering Harness"
-description: "How to start using AI-Driven
-  Development. Layer by layer, one at a time."
+description: "How to adopt Engineering Harness. Layer by layer, one at a time."
 ---
 
 [← Engineering Harness](/ai-driven-development/)
@@ -17,7 +16,7 @@ one at a time.
 Establish coding standards. Not documentation
 about coding, but enforceable rules: naming
 conventions, project structure, error handling
-patterns. `make build` or equivalent enforces
+patterns. The build enforces
 style and structure. No warnings, no exceptions.
 
 ## Layer 1 - Observability

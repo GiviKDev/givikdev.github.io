@@ -1,88 +1,61 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "The Six Layers - Engineering Harness"
-description: "Six places to look for gaps in a delivery process."
+title: "Six layers | Engineering Harness"
+description: "Six questions that reveal what a developer or coding agent needs to check a change."
 ---
 
-[← Engineering Harness](/engineering-harness/)
+# Six layers
 
-# The Six Layers
+When an agent repeats a mistake, I look for what
+was missing from its working environment. I use
+these six layers to decide where to intervene.
+A team can start with whichever question it
+cannot answer.
 
-Use these six layers to locate a gap in your delivery
-process. Start with the failure that matters to your team.
+## 0. Code
 
-## 0 - Code
+Can I change one module without guessing which
+others will break? Give each module a contract
+and a test command. If only the indexing worker
+can write to the index, check that boundary in
+the code and in the deployed identity.
 
-You start a project. AI generates code fast. But
-every request produces different patterns. Naming,
-error handling, file organization all vary.
+## 1. Observability
 
-Working code with consistent patterns. Coding
-standards, naming conventions, project structure,
-build rules that fail on violations. The foundation.
+Can I follow an upload across the queue? Carry a
+correlation ID from the API to the worker and
+surface the final job state. An absent span
+leaves a gap to investigate.
 
-## 1 - Observability
+## 2. Documentation
 
-Tests pass. Endpoints return 200. But nobody sees
-that a handler loads the same entity three times, or
-that an async consumer fails silently.
+Where would I look for the reason behind the
+design? Keep the entry point brief. Link to the
+ownership decision and the failure case it covers.
+Update those links as the implementation moves.
 
-Development-time tracing, structured logging, and
-metrics. Not production monitoring. You need to see
-what happens when you exercise the system during
-development. OpenTelemetry traces become the
-verification oracle.
+## 3. Agent instructions
 
-## 2 - Documentation
+Which context belongs with this change? Put
+indexing instructions near the worker. Point to
+the relevant test command and expected result.
+An agent can miss an instruction. Use a check
+for requirements the team depends on.
 
-AI is generating code, but it does not understand
-the project's philosophy, constraints, or domain.
-It adds a feature to the wrong module because
-nothing says where it belongs.
+## 4. Callable surface
 
-Architecture docs, module specs, design decisions.
-Brief, structured, alive. One concept per file.
-When the system changes, the doc is updated, not
-appended with history.
+Can a client complete the task through a supported
+interface? If the API returns a job ID but offers
+no way to check its status, an agent with database
+access might hide that design flaw. Try the public
+API first with ordinary client permissions.
 
-## 3 - AI Instructions
+## 5. Journey verification
 
-You wrote standards docs. AI read them once and
-forgot. Or the doc was not in context. Or the
-model's training data overrode your preference.
+Did the document become searchable for the person
+who uploaded it? Can a second tenant see its title?
+Write down both expectations before running the
+journey. Use a trace to explain an unexpected result
+and repeat the journey after the fix.
 
-Files that are automatically loaded when AI works
-with matching file types. The instruction discovers
-the AI, not the other way around. Architecture,
-conventions, quality rules, workflow. All
-enforceable, not advisory.
-
-## 4 - Callable Surface
-
-You have traces, but nobody checks them
-systematically. The system has dozens of endpoints
-and message handlers. Nobody has time to exercise
-every path.
-
-Your product's API: REST, gRPC, MCP, CLI. Whatever
-surface your clients use. AI can call it as a real
-user would. If AI can not complete a workflow
-through the surface, something is wrong: a tool is
-missing, a schema is wrong, or the workflow design
-is bad.
-
-## 5 - Journey Verification
-
-AI can call your API. But what is a correct
-end-to-end workflow? What should happen internally
-after each call?
-
-End-to-end arcs from the user's perspective. Write
-a journey, walk the system through the callable
-surface, analyze the distributed trace, evaluate
-against human-defined criteria. Binary pass/fail,
-no subjective scoring.
-
----
-
-[See how verification fits into the engineering harness →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/harness.md)
+[See how the layers fit into the broader engineering harness](https://github.com/GiviKDev/engineering-harness/blob/main/docs/harness.md)

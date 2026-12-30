@@ -17,6 +17,20 @@ design breaks down in production. A recurring support question
 can turn into a change in application code, a new trace, or a
 check that every team can run before release.
 
+## Why I keep these notes
+
+I enjoy taking something that works and finding out
+whether I can make it better. Writing forces me to
+explain what I changed, why I thought it would help
+and what evidence would make me change my mind.
+
+I want each note to stand on its own. The [engineering
+guide](/engineering-harness/) is where I keep my
+current thinking. The [notes](/blog/) show individual
+decisions, including the limits of the examples.
+The [projects](/projects/) are where you can try
+the ideas and question the implementation.
+
 ## What I work on
 
 I build multi-tenant AI applications in .NET and TypeScript.

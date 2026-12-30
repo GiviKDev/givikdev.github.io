@@ -1,91 +1,60 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { groups, root } from "../../guide";
 ---
 
 <Base
-  title="Engineering Harness | Givi Kesanashvili"
-  description="How repository rules, CI checks and runtime evidence fit together in AI-assisted engineering."
+  title="How I work | Engineering Harness | Givi Kesanashvili"
+  description="How I turn a production observation into a repeatable engineering practice across code, repository settings and releases."
 >
-  <h1 class="text-3xl font-bold mb-4">Engineering Harness</h1>
-  <div class="prose dark:prose-invert max-w-none mb-12">
-    <p class="lead">If a required check disappeared tonight, how would your team find out?</p>
-    <p>
-      A workflow can still run and show a green check after someone removes
-      it from branch protection. The next red build is when you discover
-      that merging is still possible. I treat the repository settings as
-      part of the software we ship.
-    </p>
-    <h2>Agree on the minimum</h2>
-    <p>
-      Suppose every service must pass a build and a dependency check.
-      A search service also needs a tenant isolation test. Put the common
-      requirements in a versioned baseline and keep the isolation test in
-      the service repository. Compare the combined requirements with the
-      effective rules on the target branch. Preserve stricter local rules.
-    </p>
-    <h2>Try a policy change locally</h2>
-    <p>
-      In a checkout of <a href="https://github.com/GiviKDev/engineering-harness/tree/main/harness">Engineering Harness</a>,
-      compare the sample search repository with its declared baseline.
-      This reads three local JSON files and needs no GitHub credentials.
-    </p>
-    <pre><code>node harness/check.mjs harness/baseline.json harness/repository.json harness/drift.json</code></pre>
-    <p>
-      Expect a failing exit code. The sample allows one review instead of two,
-      omits the tenant isolation check and leaves production unprotected.
-      Correct those three settings in <code>drift.json</code> and run the
-      command again. Keep the extra accessibility check. A repository can
-      enforce stricter rules than the baseline.
-    </p>
-    <h2>Check the outcome</h2>
-    <p>
-      A green build tells us very little about a specific document upload.
-      To verify that journey, upload a document, wait for the indexing worker,
-      search from the original tenant and repeat from a second tenant.
-      The first search must find the document. The second must not.
-      If the worker trace is missing, record that gap separately.
-    </p>
-    <p>
-      The <a href="https://github.com/GiviKDev/engineering-harness">project repository</a>
-      contains the engineering practices and a
-      <a href="https://github.com/GiviKDev/engineering-harness/tree/main/plugins/journey-verification">journey verification plugin</a>.
-      The following articles cover the verification side of the harness.
-    </p>
-  </div>
+  <header class="guide-intro">
+    <p class="kicker">Engineering Harness</p>
+    <h1>How I work</h1>
+    <p class="lead">If something works, that's a reason to ask whether it could work better.</p>
+    <p>When I build with AI, I can change a system faster than I can keep a mental
+      model of it. I need a way to check what I think the software does. I also want
+      the next person who changes it to understand why I made that decision.</p>
+    <p>I call the tools, rules and feedback that make this possible an
+      <strong>engineering harness</strong>. Here's how I use one.</p>
+  </header>
 
-  <nav class="space-y-3 mb-12">
-    <h2 class="text-xl font-semibold mb-4">Verification notes</h2>
-    <a href="/engineering-harness/layers/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">The Six Layers</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Find gaps between code, documentation, tooling and verification.</p>
-    </a>
-    <a href="/engineering-harness/observability/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Observability</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">What to observe, what constitutes a finding, and what healthy traces look like.</p>
-    </a>
-    <a href="/engineering-harness/journeys/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Journey Verification</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Design journeys, walk the system, evaluate against criteria.</p>
-    </a>
-    <a href="/engineering-harness/principles/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Principles</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Brief and alive. Structured for both humans and AI. Enforceable over advisory.</p>
-    </a>
-    <a href="/engineering-harness/comparison/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Choosing a check</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">How this relates to TDD, BDD, SDD, and adjacent approaches.</p>
-    </a>
-    <a href="/engineering-harness/open-problems/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Open Problems</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">What's unsolved. Contributions welcome.</p>
-    </a>
-    <a href="/engineering-harness/adoption/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Adoption Guide</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Roll out a rule in one repository before expanding it.</p>
-    </a>
-    <a href="/engineering-harness/glossary/" class="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors">
-      <h3 class="font-medium">Glossary</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Definitions of journeys, walks, traces and criteria.</p>
-    </a>
-  </nav>
+  <section class="example-path" aria-labelledby="example-title">
+    <p class="kicker">One change, end to end</p>
+    <h2 id="example-title">Would you change a search that returns the right results?</h2>
+    <div>
+      <a href="/blog/batching-rag-metadata/">
+        <strong>01 · Read the trace →</strong>
+        The search works. Five citations trigger five sequential reads. Try batching them.
+      </a>
+      <a href="/engineering-harness/journeys/">
+        <strong>02 · Test the risk →</strong>
+        A faster query could expose another tenant's metadata. Test with two accounts.
+      </a>
+      <a href="/engineering-harness/repository-as-code/">
+        <strong>03 · Protect the fix →</strong>
+        Make the isolation test mandatory. Check whether a failure can still reach main.
+      </a>
+    </div>
+  </section>
+
+  <section class="guide-directory" aria-labelledby="guide-title">
+    <h2 id="guide-title">Engineering guide</h2>
+    {groups.map(group => (
+      <section>
+        <h3 class="kicker">{group.title}</h3>
+        <div>
+          {group.items.map(([path, name, question]) => (
+            <a href={root + path + "/"}>
+              <strong>{name} <span aria-hidden="true">→</span></strong>
+              <span>{question}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+  <p class="prose dark:prose-invert">
+    The <a href="https://github.com/GiviKDev/engineering-harness">Engineering Harness repository</a>
+    contains the policy checker, its tests and the journey verification plugin.
+  </p>
 </Base>

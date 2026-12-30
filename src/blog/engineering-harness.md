@@ -22,7 +22,7 @@ test, a second review and a staging environment.
 
 Now imagine somebody relaxes the review count and removes
 the tenant isolation check from the branch rules. The
-[offline checker](/engineering-harness/) compares the combined
+[offline checker](/engineering-harness/repository-as-code/) compares the combined
 policy with a snapshot of the host settings. It lists missing
 requirements and preserves stricter local rules.
 

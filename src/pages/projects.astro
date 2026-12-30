@@ -11,6 +11,11 @@ import Base from "../layouts/Base.astro";
     <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
       Check what blocks a merge, follow an MCP authorization flow or trace model usage back to a GitHub issue.
     </p>
+    <nav class="project-jump" aria-label="Jump to a project">
+      <a href="#engineering-harness">Engineering Harness</a>
+      <a href="#oauth">OAuth</a>
+      <a href="#agent-usage">Agent Usage</a>
+    </nav>
   </header>
 
   <div class="space-y-8">
@@ -49,7 +54,8 @@ import Base from "../layouts/Base.astro";
         </div>
       </dl>
       <div class="mt-6 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
-        <a href="/engineering-harness/" class="text-accent dark:text-accent-dark hover:underline">Overview</a>
+        <a href="/engineering-harness/" class="text-accent dark:text-accent-dark hover:underline">How I work</a>
+        <a href="/engineering-harness/repository-as-code/" class="hover:underline">Try the comparison</a>
         <a href="https://github.com/GiviKDev/engineering-harness" class="hover:underline">Repository</a>
         <a href="https://github.com/GiviKDev/engineering-harness/tree/main/harness" class="hover:underline">Policy example</a>
         <a href="https://github.com/GiviKDev/engineering-harness/tree/main/plugins/journey-verification" class="hover:underline">Plugin</a>
@@ -99,6 +105,7 @@ import Base from "../layouts/Base.astro";
         <a href="https://github.com/GiviKDev/oauth" class="text-accent dark:text-accent-dark hover:underline">Repository</a>
         <a href="https://www.nuget.org/packages/GiviKDev.OAuth" class="hover:underline">NuGet</a>
         <a href="https://github.com/GiviKDev/oauth/blob/main/docs/005-architecture.md" class="hover:underline">Architecture</a>
+        <a href="/engineering-harness/comparison/" class="hover:underline">Choosing a contract test</a>
         <a href="https://github.com/GiviKDev/oauth/blob/main/docs/003-scope.md" class="hover:underline">Scope and boundaries</a>
         <a href="https://github.com/GiviKDev/oauth/tree/main/tests" class="hover:underline">Tests</a>
       </div>

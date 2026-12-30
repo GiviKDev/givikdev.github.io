@@ -1,45 +1,54 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Journey Verification - Engineering Harness"
-description: "Design journeys, walk the system, evaluate against criteria."
+title: "User journeys | Engineering Harness"
+description: "Test document visibility through a client and investigate the worker separately."
 ---
 
-[← Engineering Harness](/engineering-harness/)
+# User journeys
 
-# Journey Verification
+An upload returned HTTP 202. I know the service
+accepted the request. I still need to check what
+the user can do with the document.
 
-The core verification mechanism. AI exercises the system as a real user, then the trace tells you what actually happened.
+## Start with a client and two synthetic tenants
 
-## What a Journey Is
+1. Give Alice and Ben access to separate tenants.
+   Create a document with a unique phrase and
+   upload it as Alice. Record the job ID.
+2. Wait for completion with a fixed deadline. Keep
+   the last observed status if the deadline expires.
+3. As Alice, search for the phrase. Check the
+   document ID and the citation in the answer.
+4. As Ben, run the same query. Inspect the raw
+   results, titles, snippets and citations. Even a
+   title can disclose information.
+5. Delete the fixture and check both accounts
+   after the agreed deletion interval.
 
-A journey is the arc a real actor travels to reach user-meaningful value. One actor, one outcome, a sequence of steps. Not a test, not a spec, but a complete user arc verified against the running system.
+I record the client result before I look inside.
+Knowing the worker will retry can make me excuse a
+timeout the user had no way to understand.
 
-## The Walk Cycle
+## Then inspect the execution
 
-1. **Design** - write the journey: actor, goal, steps, evaluation criteria.
-2. **Pre-walk** - check tool inventory, inspect schemas, verify preconditions.
-3. **Walk** - AI calls the surface step by step. After each call, analyze the trace.
-4. **Evaluate** - check against criteria: technical, security, business, surface quality.
-5. **Fix** - implement approved fixes.
-6. **Re-walk** - verify the fix. Repeat until zero violations.
+Connect the upload, queue message, indexing worker
+and search request using correlation IDs. If the
+client succeeded but the worker span is missing,
+record the client check as passed and the internal
+check as unverified. If Ben saw the title, the
+isolation check failed regardless of the trace.
 
-## Black Box vs White Box
+An agent can repeat the steps and gather evidence.
+I set the deadline and access rules with the team
+before the run. After a fix I repeat the original
+journey and move the smallest reproducible failure
+into an automated regression test.
 
-**Black box:** AI sees only the callable surface, public docs, and traces. No source code. Tests what a real client experiences.
+[Walk through the upload example](/blog/your-ai-agent-passed-all-tests/)
 
-**White box:** AI sees everything: source, docs, tests, config. Used after black box walks for root-cause analysis and implementation.
+## Implementation notes
 
-The same system needs both perspectives. Mixing them produces biased results.
-
-## Evaluation Criteria
-
-Human-defined criteria with binary outcomes. Violated or not. No subjective AI scoring. The criterion says the DB query budget is 5. If the trace shows 14, that's a violation. No interpretation required.
-
-Criteria are organized by scope: technical, security, business, surface quality.
-
----
-
-- [Journey Design: full documentation →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/journey-design.md)
-- [Walk Procedure: pre-walk, walk, report, fix →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/walk-procedure.md)
-- [Evaluation Criteria: scoped, binary, actionable →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/evaluation-criteria.md)
-- [Black Box vs White Box: two evaluation modes →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/black-white-box.md)
+- [Journey design](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/journey-design.md)
+- [Walk procedure](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/walk-procedure.md)
+- [Evaluation criteria](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/evaluation-criteria.md)
+- [Black box and white box checks](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/black-white-box.md)

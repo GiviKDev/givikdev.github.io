@@ -4,11 +4,11 @@ title: "Open Problems - Engineering Harness"
 description: "Known gaps, unsolved challenges, and future directions."
 ---
 
-[← Engineering Harness](/engineering-harness/)
-
 # Open Problems
 
-Honest about what's unsolved. Contributions welcome.
+These are unresolved questions in the journey
+verification project. I use them to decide what to
+try next.
 
 ## Automated Regression
 
@@ -19,26 +19,23 @@ walk runner.
 
 ## Adversarial Journeys
 
-Current journeys are "actor tries to succeed."
-Missing: authorization bypass attempts,
-cross-tenant data access, role escalation, input
-injection. The walk procedure supports failure
-mode testing per step, but dedicated adversarial
-journeys with systematic threat modeling would
-be more thorough.
+The [upload example](/engineering-harness/journeys/)
+includes a second tenant. It still leaves other
+cases open. What if the owner revokes access
+during indexing, or a retry uses stale permissions?
+We need repeatable fixtures for those transitions.
 
 ## Performance Budgets
 
 Trace analysis currently uses default budgets
-(5 DB queries for CRUD, 500ms response). No
+(5 DB queries for CRUD, 500 ms response). No
 per-operation baselines exist. Adding baselines
 requires measuring current performance and
 defining acceptable thresholds per journey step.
 
 ## Scale
 
-At 8 journeys, manual walks work. At 50, they
-don't. Scaling requires automated execution,
+As the suite grows, manual walks become costly. Scaling requires automated execution,
 prioritization, and incremental re-walks (only
 steps affected by code changes).
 

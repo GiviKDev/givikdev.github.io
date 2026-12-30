@@ -1,26 +1,41 @@
 ---
 layout: ../layouts/Prose.astro
-title: "About - GiviKDev"
-description: "About Givi Kesanashvili."
+title: "About | Givi Kesanashvili"
+description: "Givi Kesanashvili works on production AI platforms and developer tooling in Georgia."
 ---
 
 # About
 
-I'm Givi Kesanashvili, a software engineer from Georgia. Platform and language agnostic, but I have a soft spot for .NET, especially the direction it's been moving. I also work with cloud infrastructure, IaC, AI-assisted workflows, TypeScript, Go, and Python.
+I'm Givi Kesanashvili, a principal engineer and AI architect based in Georgia.
+I taught myself to program and started working professionally in 2014.
+My first applications used HTML and JavaScript. I moved into PHP and then
+.NET, and today I work across application code, cloud infrastructure and
+delivery systems.
 
-I love refactoring, improving, redesigning, rearchitecting. Taking something that works and making it work *better* is what keeps me going.
+## What I work on
 
-## Why This Blog
+I design and build multi-tenant AI platforms with Microsoft Foundry and
+Amazon Bedrock AgentCore. That includes knowledge ingestion, retrieval,
+agent tools, access controls, evaluation and observability. I work with
+.NET, TypeScript, Terraform and Kubernetes.
 
-This is not a portfolio. I'm not chasing followers or posting code snippets for engagement. If I share something here, it will be a complete idea: a full methodology, a whole solution, an end-to-end approach. Not parts. Not teasers. Not "Part 1 of N."
+One of my favorite design questions is what happens when a request
+succeeds but the work fails. An API can accept a document immediately.
+The user still needs to know when it becomes searchable, who can find it
+and what happens if indexing fails.
 
-I publish things that help me grow, and that I hope will help someone else grow too. The topics I explore, the patterns I refine, the mistakes I make and fix, all of it documented honestly, updated over time, and shared as living work.
+## How I work with teams
 
-## Open Source
+I test an idea in a small implementation, walk through the trade-offs
+with the people who will run it and help teams adopt it. When we agree
+on a rule, I look for a way to test it. That is the thinking behind
+[Engineering Harness](/ai-driven-development/).
 
-- [ai-driven-development](https://github.com/GiviKDev/ai-driven-development) - A quality methodology for AI-assisted software development.
-- [GiviKDev.OAuth](https://github.com/GiviKDev/oauth) - OAuth 2.1 facade for ASP.NET Core, bridging MCP servers with enterprise identity providers.
+I also mentor engineers and have conducted more than 1,000 technical
+interviews. I like hearing how someone changed their mind after seeing
+a system run.
 
 ## Contact
 
-[GitHub](https://github.com/GiviKDev) · [LinkedIn](https://www.linkedin.com/in/givikesanashvili/)
+[GitHub](https://github.com/GiviKDev) ·
+[LinkedIn](https://www.linkedin.com/in/givikesanashvili/)

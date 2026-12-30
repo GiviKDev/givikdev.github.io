@@ -2,14 +2,15 @@
 import Base from "./Base.astro";
 
 interface Props {
-  title: string;
+  frontmatter?: { title: string; description?: string };
+  title?: string;
   description?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description } = Astro.props.frontmatter ?? Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title ?? "Givi Kesanashvili"} description={description}>
   <div class="prose dark:prose-invert max-w-none">
     <slot />
   </div>

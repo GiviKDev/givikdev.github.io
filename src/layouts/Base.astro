@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Givi Kesanashvili - Software Engineer" } = Astro.props;
+const { title, description = "Givi Kesanashvili | Principal Engineer & AI Architect" } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,7 +18,8 @@ const { title, description = "Givi Kesanashvili - Software Engineer" } = Astro.p
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="GiviKDev" href="/rss.xml" />
     <title>{title}</title>
@@ -35,19 +36,19 @@ const { title, description = "Givi Kesanashvili - Software Engineer" } = Astro.p
     </script>
   </head>
   <body
-    class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 min-h-screen antialiased"
+    class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 min-h-screen antialiased flex flex-col"
   >
     <header class="border-b border-gray-200 dark:border-gray-800">
-      <nav class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav class="max-w-4xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <a href="/" class="font-semibold text-lg hover:text-accent dark:hover:text-accent-dark">
           GiviKDev
         </a>
-        <div class="flex items-center gap-6">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
           <a
             href="/ai-driven-development/"
             class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
           >
-            AI-Driven Development
+            Engineering Harness
           </a>
           <a
             href="/projects/"
@@ -93,12 +94,12 @@ const { title, description = "Givi Kesanashvili - Software Engineer" } = Astro.p
       </nav>
     </header>
 
-    <main class="max-w-3xl mx-auto px-6 py-12">
+    <main class="w-full max-w-4xl mx-auto px-6 py-10 sm:py-14 flex-1">
       <slot />
     </main>
 
     <footer class="border-t border-gray-200 dark:border-gray-800 mt-20">
-      <div class="max-w-3xl mx-auto px-6 py-8 flex items-center justify-between text-sm text-gray-500 dark:text-gray-500">
+      <div class="max-w-4xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-500">
         <span>&copy; {new Date().getFullYear()} Givi Kesanashvili</span>
         <div class="flex gap-4">
           <a href="https://github.com/GiviKDev" class="hover:text-gray-900 dark:hover:text-gray-100">GitHub</a>

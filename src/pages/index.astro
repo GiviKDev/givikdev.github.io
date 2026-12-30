@@ -7,49 +7,82 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .slice(0, 5);
 ---
 
-<Base title="GiviKDev" description="Software engineering, AI-assisted development, and open source.">
-  <section class="mb-16">
-    <h1 class="text-3xl font-bold mb-4">Hey, I'm Givi.</h1>
-    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
-      Software engineer from Georgia. I build things, then I make them better.
-      If something works, that's not a reason to stop looking at it. That's a
-      reason to ask whether it could work better.
+<Base
+  title="Givi Kesanashvili | Principal Platform Engineer and AI Architect"
+  description="Hands-on AI architecture, platform engineering, and AI-native software delivery. Open-source projects and technical writing by Givi Kesanashvili."
+>
+  <section class="border-b border-gray-200 dark:border-gray-800 pb-12 mb-12">
+    <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-4">
+      Givi Kesanashvili · Georgia
     </p>
-    <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-      "Don't fix what isn't broken" is how you end up mass-producing mediocrity
-      with a clear conscience.
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-5">
+      Principal Platform Engineer &amp; AI Architect
+    </h1>
+    <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
+      I build AI platforms on Azure and AWS. I work on the parts users see,
+      like retrieval and tool calls, and the infrastructure that keeps each
+      tenant’s data isolated.
     </p>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-xl font-semibold mb-6">What I'm working on</h2>
-    <div class="space-y-4">
-      <a
-        href="/ai-driven-development/"
-        class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
-      >
-        <h3 class="text-lg font-semibold">AI-Driven Development</h3>
-        <p class="text-gray-600 dark:text-gray-400 mt-1">
-          A quality methodology for AI-assisted software development.
-          Six layers, adopted incrementally, each addressing a gap the previous layer cannot fill.
-        </p>
+    <p class="mt-4 text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+      I also build the tools teams use to ship changes. A question I keep
+      coming back to is how to make the same engineering rule hold across
+      repositories, whether a developer or an agent wrote the code.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="/projects/" class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-700 dark:bg-gray-100 dark:text-gray-950 dark:hover:bg-gray-300">
+        Explore projects
       </a>
-      <a
-        href="https://github.com/GiviKDev/oauth"
-        class="block p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-accent dark:hover:border-accent-dark transition-colors"
-      >
-        <h3 class="text-lg font-semibold">GiviKDev.OAuth</h3>
-        <p class="text-gray-600 dark:text-gray-400 mt-1">
-          OAuth 2.1 facade for ASP.NET Core. Bridges MCP servers with enterprise
-          identity providers that don't support the full OAuth stack MCP requires.
-        </p>
+      <a href="https://github.com/GiviKDev" class="inline-flex items-center rounded-md border border-gray-300 px-4 py-2.5 text-sm font-medium hover:border-accent dark:border-gray-700 dark:hover:border-accent-dark">
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/givikesanashvili/" class="inline-flex items-center rounded-md border border-gray-300 px-4 py-2.5 text-sm font-medium hover:border-accent dark:border-gray-700 dark:hover:border-accent-dark">
+        LinkedIn
       </a>
     </div>
   </section>
 
+  <section class="mb-14" aria-labelledby="work">
+    <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+      <h2 id="work" class="text-2xl font-semibold tracking-tight">Open-source projects</h2>
+      <a href="/projects/" class="text-sm font-medium text-accent dark:text-accent-dark hover:underline">
+        All project details
+      </a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <article class="p-5 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col">
+        <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">Repository governance · Runtime verification</p>
+        <h3 class="text-lg font-semibold">Engineering Harness</h3>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-2 mb-5 flex-1">
+          How to version repository settings, enforce shared checks and
+          verify a user journey all the way through an asynchronous worker.
+        </p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
+          <a href="/ai-driven-development/" class="text-accent dark:text-accent-dark hover:underline">Read the approach</a>
+          <a href="https://github.com/GiviKDev/ai-driven-development" class="hover:underline">Source</a>
+        </div>
+      </article>
+      <article class="p-5 sm:p-6 rounded-xl border border-gray-200 dark:border-gray-800 flex flex-col">
+        <p class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">.NET library · NuGet</p>
+        <h3 class="text-lg font-semibold">GiviKDev.OAuth</h3>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-2 mb-5 flex-1">
+          An OAuth facade for ASP.NET Core that bridges MCP clients and
+          enterprise identity providers while keeping token issuance
+          and validation outside the facade.
+        </p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
+          <a href="https://github.com/GiviKDev/oauth" class="text-accent dark:text-accent-dark hover:underline">Source and documentation</a>
+          <a href="https://www.nuget.org/packages/GiviKDev.OAuth" class="hover:underline">NuGet</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   {posts.length > 0 && (
-    <section>
-      <h2 class="text-xl font-semibold mb-6">Recent Posts</h2>
+    <section aria-labelledby="writing">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+        <h2 id="writing" class="text-2xl font-semibold tracking-tight">Recent writing</h2>
+        <a href="/blog/" class="text-sm font-medium text-accent dark:text-accent-dark hover:underline">All posts</a>
+      </div>
       <ul class="space-y-4">
         {posts.map((post) => (
           <li>

@@ -1,6 +1,8 @@
 # givikdev.github.io
 
-Personal blog of Givi Kesanashvili. Built with
+Personal engineering site and blog of Givi Kesanashvili.
+It contains technical writing and public projects on AI architecture,
+platform engineering, and AI-native software delivery. Built with
 [Astro](https://astro.build/), styled with
 [Tailwind CSS](https://tailwindcss.com/), deployed
 to [GitHub Pages](https://givikdev.github.io).

@@ -1,81 +1,51 @@
 ---
-title: "Your AI Agent Passed All Tests.
-  Your System Is Still Broken."
-description: "Tests verify outputs.
-  Traces verify behavior. These are not
-  the same thing."
+title: "The upload passed. Can the user find the document?"
+description: "How to test a background indexing job, enforce tenant isolation and diagnose a missing result after an API returns success."
 pubDate: 2026-05-12
+updatedDate: 2026-12-31
 ---
 
-Tests confirm that functions return expected
-outputs for expected inputs. They do not confirm
-that the system behaves correctly. I keep running
-into the same categories of problems that pass
-every test in the suite:
+An agent adds a document upload endpoint. The test sends a
+file, receives HTTP 202 and checks that the job ID exists.
+The test passes. The user comes back ten minutes later and
+search still cannot find the document.
 
-- A handler loads the same entity three times
-  because nothing checks the execution trace.
-- An async consumer silently fails on a missing
-  dependency registration. The endpoint returns
-  200. The consumer throws into the void. Nobody
-  notices until a customer asks why they never
-  got the email.
-- The OpenAPI spec marks a field as required when
-  it is optional. Every client integration will
-  break on valid input.
+The test covers exactly what it says. What I need next is a
+test that crosses the boundary between the API, the worker
+and the index.
 
-These are not edge cases. They are structural
-problems that automated checks cannot catch.
+## Define the result before inspecting the trace
 
-## Coverage measures execution, not behavior
+I create two synthetic tenants. I give both users access
+to search but only the first one access to a document
+containing a unique phrase.
 
-90% code coverage means 90% of your code runs
-during tests. It says nothing about whether the
-system does what it should. A test can execute a
-code path without verifying the side effects,
-the performance characteristics, or the
-integration behavior that path produces.
+1. Upload the file as the first user and record the job ID.
+2. Poll for a terminal job state with a fixed deadline.
+   On failure, preserve the last state and correlation ID.
+3. Search for the phrase as the first user and check the
+   source ID. Use a bounded retry if indexing is eventually
+   consistent.
+4. Repeat as the second user. Inspect the raw search results
+   as well as the generated answer and citations.
+5. Delete the document and confirm that it stops appearing
+   within the agreed deletion window.
 
-Tests do not tell you:
+The positive test matters. A broken index that returns
+nothing for either tenant would pass a negative test alone.
 
-- How many database queries a single API call
-  triggers
-- Whether event consumers actually process the
-  events they subscribe to
-- Whether error responses contain useful
-  diagnostics or just "something went wrong"
-- Whether the system works end to end from a
-  real client's perspective
+## Decide where to look
 
-## Traces show what actually happened
+| Observation | First question |
+| --- | --- |
+| The worker never picked up the job | Was the message published, routed and acknowledged? |
+| The job succeeded but the index is empty | Which index and tenant did the worker write to? |
+| The document is indexed but search misses it | Which caller permissions and query filters were applied? |
+| Search returned the document but the answer omitted it | What survived reranking and context assembly? |
 
-Call your API. Open the trace. That trace is
-the ground truth. It shows every database query,
-every message published, every consumer that
-fired or did not fire, every external call.
+I keep the user assertion separate from the trace. A passing
+trace cannot establish what the UI displayed. A missing span
+might mean that tracing failed, even when the product worked.
 
-If the trace shows 14 DB queries for a simple
-CRUD operation, that is a problem. If a consumer
-span has `status: Error` while the root span
-shows success, that is a problem. These are
-binary observations, not judgment calls.
-
-## AI makes this worse
-
-AI generates code faster than you can reason
-through it. You used to understand your code
-because you wrote every line. Now you review
-code you did not write, and the volume makes
-thorough review impractical. The tests pass,
-so you approve. The structural problems
-accumulate.
-
-This is not a reason to stop using AI. It is
-a reason to verify behavior through
-observability instead of relying on tests
-and code review alone.
-
-I wrote more about this in the
-[AI-Driven Development](/ai-driven-development/)
-section and in the
-[methodology repo](https://github.com/GiviKDev/engineering-harness).
+The [Engineering Harness guide](/engineering-harness/) shows how
+to capture that distinction in a repeatable check.

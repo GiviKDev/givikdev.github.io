@@ -4,7 +4,7 @@ title: "Open Problems - Engineering Harness"
 description: "Known gaps, unsolved challenges, and future directions."
 ---
 
-[← Engineering Harness](/ai-driven-development/)
+[← Engineering Harness](/engineering-harness/)
 
 # Open Problems
 

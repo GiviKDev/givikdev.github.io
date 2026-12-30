@@ -4,7 +4,7 @@ title: "Journey Verification - Engineering Harness"
 description: "Design journeys, walk the system, evaluate against criteria."
 ---
 
-[← Engineering Harness](/ai-driven-development/)
+[← Engineering Harness](/engineering-harness/)
 
 # Journey Verification
 

@@ -1,15 +1,15 @@
 ---
 layout: ../../layouts/Prose.astro
 title: "The Six Layers - Engineering Harness"
-description: "How each layer earns its place through the failure of the previous one."
+description: "Six places to look for gaps in a delivery process."
 ---
 
-[← Engineering Harness](/ai-driven-development/)
+[← Engineering Harness](/engineering-harness/)
 
 # The Six Layers
 
-Each layer is earned by the failure of the previous
-one. Adopt them in order. Skip none.
+Use these six layers to locate a gap in your delivery
+process. Start with the failure that matters to your team.
 
 ## 0 - Code
 

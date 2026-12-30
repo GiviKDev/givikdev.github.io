@@ -4,9 +4,8 @@ Personal blog of Givi Kesanashvili, a software
 engineer from Georgia. Built with Astro 6, Tailwind
 CSS 4, deployed to GitHub Pages.
 
-Not a portfolio. Not a content marketing site. A
-place to document complete ideas, methodologies,
-and open source work.
+Show production decisions, working examples and
+open source projects. Use synthetic data in demos.
 
 ## Philosophy
 
@@ -27,7 +26,7 @@ src/
   blog/            # blog post .md files (collection)
   layouts/         # Astro layout components
   pages/           # Astro page routes
-    ai-driven-development/  # topic section
+    engineering-harness/  # topic section
       index.astro  # landing page (table, cards)
       layers.md    # sub-page (prose)
       ...          # other .md sub-pages
@@ -84,7 +83,7 @@ public/            # static assets (favicon, images)
 
 - `engineering-harness` contains the policy example and
   verification methods. Keep the published article URLs
-  under `/ai-driven-development/` stable.
+  under `/ai-driven-development/` working via the Astro redirects.
 - `oauth` - OAuth 2.1 facade for ASP.NET Core.
   Bridges MCP servers with enterprise identity
   providers. Related to the methodology's Layer 4

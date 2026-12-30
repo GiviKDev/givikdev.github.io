@@ -1,5 +1,5 @@
 ---
-applyTo: 'src/blog/**,src/ai-driven-development/**,src/pages/**'
+applyTo: 'src/blog/**,src/pages/engineering-harness/**,src/pages/**'
 description: 'Voice, tone, and structure rules for
   blog content'
 ---
@@ -45,7 +45,7 @@ is not a defense for bad output.)
 
 ## Topic sections
 
-Topic sections (like ai-driven-development/) are
+Topic sections (like engineering-harness/) are
 living documents, not blog posts. No dates, no
 "Part N" framing. Updated in place.
 

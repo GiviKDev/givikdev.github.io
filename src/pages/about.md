@@ -12,6 +12,11 @@ My first applications used HTML and JavaScript. I moved into PHP and then
 .NET, and today I work across application code, cloud infrastructure and
 delivery systems.
 
+I like owning an application long enough to see where its
+design breaks down in production. A recurring support question
+can turn into a change in application code, a new trace, or a
+check that every team can run before release.
+
 ## What I work on
 
 I build multi-tenant AI applications in .NET and TypeScript.
@@ -36,11 +41,18 @@ and what happens if indexing fails.
 I test an idea in a small implementation, walk through the trade-offs
 with the people who will run it and help teams adopt it. When we agree
 on a rule, I look for a way to test it. That is the thinking behind
-[Engineering Harness](/ai-driven-development/).
+[Engineering Harness](/engineering-harness/).
 
 I also mentor engineers and have conducted more than 1,000 technical
 interviews. I like hearing how someone changed their mind after seeing
 a system run.
+
+## What I am exploring
+
+How much of an agent session belongs to a particular issue when
+the developer changes tasks halfway through? My [Agent Usage
+prototype](/projects/#agent-usage) lets me test the accounting
+against synthetic examples without collecting anyone’s prompts.
 
 ## Contact
 

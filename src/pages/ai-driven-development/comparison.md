@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Comparison - AI-Driven Development"
-description: "How AI-Driven Development relates to TDD, BDD, SDD, and adjacent approaches."
+title: "Comparison - Engineering Harness"
+description: "How Engineering Harness relates to TDD, BDD, SDD, and adjacent approaches."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Comparison
 
@@ -76,4 +76,4 @@ the product's callable surface.
 
 ---
 
-[Full comparison with detailed analysis →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/009-comparison.md)
+[Read the journey verification method →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/README.md)

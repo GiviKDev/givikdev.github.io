@@ -1,11 +1,11 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Adoption Guide - AI-Driven Development"
+title: "Adoption Guide - Engineering Harness"
 description: "How to start using AI-Driven
   Development. Layer by layer, one at a time."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Adoption Guide
 
@@ -75,4 +75,4 @@ that, each new journey takes less time.
 
 ---
 
-[Full adoption guide →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/013-adoption-guide.md)
+[Rolling out shared repository rules →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/repository-as-code.md)

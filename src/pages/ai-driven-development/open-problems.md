@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Open Problems - AI-Driven Development"
+title: "Open Problems - Engineering Harness"
 description: "Known gaps, unsolved challenges, and future directions."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Open Problems
 
@@ -79,4 +79,4 @@ operation through REST fails differently.
 
 ---
 
-[Full list of open problems →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/010-open-problems.md)
+[Full list of open problems →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/practices/016-open-problems.md)

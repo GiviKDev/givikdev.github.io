@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Observability - AI-Driven Development"
+title: "Observability - Engineering Harness"
 description: "What to observe during development,
   what constitutes a finding, and what healthy
   traces look like."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Observability
 
@@ -90,17 +90,16 @@ hard rules. Adjust per system.
 ## Trace Analysis
 
 Manual trace inspection does not scale. The
-methodology defines a trace analysis tool (MCP
-server) that accepts a trace ID, extracts structured
+proposed trace analysis server accepts a trace ID, extracts structured
 metrics (span count, DB queries, errored spans,
 duplicate loads, external call durations), compares
 against budgets, and returns binary violations with
 evidence.
 
 See the
-[trace analyzer spec](https://github.com/GiviKDev/ai-driven-development/blob/main/specs/trace-analyzer/README.md)
+[trace analyzer spec](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/trace-analyzer/README.md)
 for details.
 
 ---
 
-[Full observability methodology →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/004-observability.md)
+[Observability practices →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/practices/009-observability.md)

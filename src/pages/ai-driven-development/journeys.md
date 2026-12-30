@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Prose.astro
-title: "Journey Verification - AI-Driven Development"
+title: "Journey Verification - Engineering Harness"
 description: "Design journeys, walk the system, evaluate against criteria."
 ---
 
-[← AI-Driven Development](/ai-driven-development/)
+[← Engineering Harness](/ai-driven-development/)
 
 # Journey Verification
 
@@ -39,7 +39,7 @@ Criteria are organized by scope: technical, security, business, surface quality.
 
 ---
 
-- [Journey Design: full documentation →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/005-journey-design.md)
-- [Walk Procedure: pre-walk, walk, report, fix →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/006-walk-procedure.md)
-- [Evaluation Criteria: scoped, binary, actionable →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/007-evaluation-criteria.md)
-- [Black Box vs White Box: two evaluation modes →](https://github.com/GiviKDev/ai-driven-development/blob/main/docs/008-black-white-box.md)
+- [Journey Design: full documentation →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/journey-design.md)
+- [Walk Procedure: pre-walk, walk, report, fix →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/walk-procedure.md)
+- [Evaluation Criteria: scoped, binary, actionable →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/evaluation-criteria.md)
+- [Black Box vs White Box: two evaluation modes →](https://github.com/GiviKDev/engineering-harness/blob/main/docs/methods/journey-verification/black-white-box.md)

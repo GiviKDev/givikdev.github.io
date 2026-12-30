@@ -4,7 +4,7 @@ title: "Glossary - Engineering Harness"
 description: "Key terms used in the Engineering Harness methodology."
 ---
 
-[← Engineering Harness](/ai-driven-development/)
+[← Engineering Harness](/engineering-harness/)
 
 # Glossary
 

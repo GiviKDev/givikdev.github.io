@@ -49,4 +49,4 @@ I would keep the old read path available through the agreed retention
 window. If a support ticket arrives after the switch, its request may
 still belong to the previous system.
 
-[More on observability in Engineering Harness](/ai-driven-development/observability/)
+[More on observability in Engineering Harness](/engineering-harness/observability/)

@@ -4,17 +4,18 @@ import Base from "../layouts/Base.astro";
 
 <Base
   title="Projects | Givi Kesanashvili"
-  description="Open-source engineering projects in AI-native software delivery and MCP authentication."
+  description="Open-source engineering projects in repository policy, MCP identity and coding agent usage."
 >
   <header class="mb-10">
     <h1 class="text-4xl font-bold tracking-tight mb-4">Open-source projects</h1>
     <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
-      I maintain tools for checking repository rules and connecting MCP clients to enterprise identity providers.
+      Check what blocks a merge, follow an MCP authorization flow or trace model usage back to a GitHub issue.
     </p>
   </header>
 
   <div class="space-y-8">
-    <article id="ai-driven-development" class="rounded-xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
+    <span id="ai-driven-development" class="absolute" aria-hidden="true"></span>
+    <article id="engineering-harness" class="rounded-xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
       <header class="mb-6">
         <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Engineering practices · CC BY 4.0</p>
         <h2 class="text-2xl font-semibold tracking-tight">Engineering Harness</h2>
@@ -43,12 +44,12 @@ import Base from "../layouts/Base.astro";
           <dd class="text-gray-600 dark:text-gray-400 leading-relaxed">
             An offline checker compares repository settings with a shared
             baseline and a team's additions. The journey verification plugin
-            checks application behavior against explicit criteria.
+            guides an agent through explicit checks of application behavior.
           </dd>
         </div>
       </dl>
       <div class="mt-6 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
-        <a href="/ai-driven-development/" class="text-accent dark:text-accent-dark hover:underline">Overview</a>
+        <a href="/engineering-harness/" class="text-accent dark:text-accent-dark hover:underline">Overview</a>
         <a href="https://github.com/GiviKDev/engineering-harness" class="hover:underline">Repository</a>
         <a href="https://github.com/GiviKDev/engineering-harness/tree/main/harness" class="hover:underline">Policy example</a>
         <a href="https://github.com/GiviKDev/engineering-harness/tree/main/plugins/journey-verification" class="hover:underline">Plugin</a>
@@ -100,6 +101,36 @@ import Base from "../layouts/Base.astro";
         <a href="https://github.com/GiviKDev/oauth/blob/main/docs/005-architecture.md" class="hover:underline">Architecture</a>
         <a href="https://github.com/GiviKDev/oauth/blob/main/docs/003-scope.md" class="hover:underline">Scope and boundaries</a>
         <a href="https://github.com/GiviKDev/oauth/tree/main/tests" class="hover:underline">Tests</a>
+      </div>
+    </article>
+
+    <article id="agent-usage" class="rounded-xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8">
+      <header class="mb-6">
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">TypeScript · Offline prototype · Apache 2.0</p>
+        <h2 class="text-2xl font-semibold tracking-tight">Agent Usage</h2>
+        <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-400">
+          How many model calls belong to one GitHub issue when a developer switches tasks mid-session?
+        </p>
+      </header>
+      <div class="prose dark:prose-invert">
+        <p>The prototype matches observed calls to work items by session and turn.
+          Shared calls stay separate. Pull request links never multiply the total.</p>
+        <h3>Try it in VS Code</h3>
+        <p>Open the repository, review the mise configuration and follow the setup instructions.
+          Run the demo task with the included synthetic data.</p>
+        <pre><code>mise run demo</code></pre>
+        <p>Move the second turn from issue 57 to issue 42 in
+          <code>examples/links.json</code>. Issue 42 moves from 2,000 to
+          2,500 input tokens. The total stays at 3,270. One output count
+          is missing, so the report labels the output total as partial.</p>
+        <p>This example reads local files. It cannot see your Copilot conversations
+          or infer your provider bill.</p>
+      </div>
+      <div class="mt-6 pt-5 border-t border-gray-200 dark:border-gray-800 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium">
+        <a href="https://github.com/GiviKDev/agent-usage" class="text-accent dark:text-accent-dark hover:underline">Repository</a>
+        <a href="https://github.com/GiviKDev/agent-usage#try-it-in-vs-code" class="hover:underline">VS Code setup</a>
+        <a href="/blog/agent-usage-by-issue/" class="hover:underline">Worked example</a>
+        <a href="https://github.com/GiviKDev/agent-usage/blob/main/docs/architecture.md" class="hover:underline">Architecture</a>
       </div>
     </article>
   </div>

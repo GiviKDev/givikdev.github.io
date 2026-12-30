@@ -4,7 +4,7 @@ title: "Principles - Engineering Harness"
 description: "Design principles for documentation, instructions, and verification in AI-assisted projects."
 ---
 
-[← Engineering Harness](/ai-driven-development/)
+[← Engineering Harness](/engineering-harness/)
 
 # Principles
 

@@ -51,3 +51,9 @@ should stay there again.
 This example measures observed model usage. I still need provider
 billing data to reconcile a charge, and engineering time to compare
 delivery estimates. A token count alone answers neither question.
+
+## Run the example
+
+Use the [Agent Usage demo](https://github.com/GiviKDev/agent-usage#try-it-in-vs-code)
+to try the same inputs locally. The fixture has no credentials
+or live model calls.

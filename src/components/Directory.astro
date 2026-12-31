@@ -1,0 +1,24 @@
+---
+import { url, date, label, type Page } from "../library";
+interface Props { pages: Page[]; timeline?: boolean; updates?: boolean }
+const { pages, timeline, updates } = Astro.props;
+---
+<ol class:list={["directory", { timeline, updates }]}>
+  {pages.map(page => (
+    <li id={page.id.startsWith("projects/") ? page.id.split("/")[1] : undefined}>
+      <a href={url(page)}>
+        {(timeline || updates) && <small>
+          <time datetime={timeline ? page.data.published : page.data.updated}>
+            {date(timeline ? page.data.published! : page.data.updated)}
+          </time>
+          {updates && <span>{label(page)}</span>}
+        </small>}
+        <div>
+          <strong>{page.data.title}</strong>
+          {!updates && <p>{page.data.description}</p>}
+        </div>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>

@@ -1,18 +1,19 @@
 import rss from "@astrojs/rss";
-import { publishedPosts } from "../posts";
+import { library, url } from "../library";
 
 export async function GET(context) {
-  const posts = await publishedPosts();
-
+  const { pages } = await library();
+  const entries = pages.filter(p => p.data.published)
+    .sort((a, b) => b.data.published.localeCompare(a.data.published));
   return rss({
-    title: "GiviKDev",
-    description: "Software engineering, AI-assisted development, and open source.",
+    title: "GiviKDev | Engineering Journeys",
+    description: "Experiments and decisions in software engineering.",
     site: context.site,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      pubDate: post.data.pubDate,
-      description: post.data.description,
-      link: `/blog/${post.id}/`,
+    items: entries.map(page => ({
+      title: page.data.title,
+      pubDate: new Date(page.data.published),
+      description: page.data.description,
+      link: url(page),
     })),
   });
 }

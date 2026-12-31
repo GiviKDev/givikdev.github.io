@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import Directory from "../components/Directory.astro";
+import References from "../components/References.astro";
+import Trace from "../components/Trace.astro";
+import { render } from "astro:content";
+import { library, url, sectionOf, sections, parentId, date, type Page } from "../library";
+
+export async function getStaticPaths() {
+  const { pages } = await library();
+  return pages.map(page => ({ params: { path: page.id }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+const { Content, headings } = await render(page);
+const { byId, children, related } = await library();
+const { title, description, updated, published, sources } = page.data;
+const section = sectionOf(page);
+const standard = section === "standards";
+const parent = byId.get(parentId(page));
+const parts = children(page.id);
+const siblings = children(parentId(page));
+const index = siblings.findIndex(s => s.id === page.id);
+const prev = siblings[index-1], next = siblings[index+1];
+const links = related(page);
+const toc = headings.filter(h => h.depth === 2);
+const history = "https://github.com/GiviKDev/givikdev.github.io/commits/main/" + page.filePath;
+---
+<Base title={title + " | Givi Kesanashvili"} description={description}>
+  <nav class="trail" aria-label="Breadcrumb">
+    <a href={"/" + section + "/"}>{sections[section].title}</a>
+    {parent && <><span>/</span><a href={url(parent)}>{parent.data.title}</a></>}
+  </nav>
+  <div class:list={{ manual: standard, column: !standard }}>
+    {standard && (
+      <aside>
+        <details class="guide-menu" open>
+          <summary>Standards</summary>
+          <nav aria-label="Standards">
+            {children(section).map(top => (
+              <div>
+                <a href={url(top)} aria-current={page.id === top.id ? "page" : undefined}>{top.data.title}</a>
+                {(page.id === top.id || parent?.id === top.id) && children(top.id).map(item => (
+                  <a class="subtopic" href={url(item)} aria-current={item.id === page.id ? "page" : undefined}>{item.data.title}</a>
+                ))}
+              </div>
+            ))}
+          </nav>
+        </details>
+      </aside>
+    )}
+    <div class="min-w-0">
+      <header class="guide-intro">
+        <h1>{title}</h1>
+        <div class="meta">
+          {published && <time datetime={published}>Published {date(published)}</time>}
+          {updated !== published && <time datetime={updated}>Updated {date(updated)}</time>}
+          {standard && <a href={history}>Revision history ↗</a>}
+          {sources.length > 0 && <a href="#references">Sources ({sources.length})</a>}
+        </div>
+        {!published && <p class="lead">{description}</p>}
+      </header>
+      {standard && toc.length > 1 && (
+        <details class="toc">
+          <summary>On this page</summary>
+          {toc.map(h => <a href={"#" + h.slug}>{h.text}</a>)}
+        </details>
+      )}
+      {page.id === "journeys/observability/batching-metadata" && <Trace />}
+      <article class="prose dark:prose-invert"><Content /></article>
+      {parts.length > 0 && (
+        <section class="block">
+          <h2>{standard ? "Chapters" : "Journey entries"}</h2>
+          <Directory pages={parts} timeline={!standard} />
+        </section>
+      )}
+      {published && parent && (
+        <nav class="turn-page" aria-label="Journey entries">
+          <a href={url(prev ?? parent)}><small>{prev ? "← Previous" : "↑ Journey"}</small>{(prev ?? parent).data.title}</a>
+          {next && <a href={url(next)}><small>Next →</small>{next.data.title}</a>}
+        </nav>
+      )}
+      {links.length > 0 && (
+        <nav class="connections" aria-label="Related reading">
+          <h2>Related reading</h2>
+          {links.map(item => (
+            <a href={url(item)}><small>{sectionOf(item)}</small>{item.data.title} →</a>
+          ))}
+        </nav>
+      )}
+      <References page={page} />
+    </div>
+  </div>
+</Base>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".guide-menu");
+  if (menu && window.matchMedia("(max-width: 47.99rem)").matches) menu.open = false;
+</script>

@@ -8,12 +8,12 @@ interface Props {
 
 const { title, description = "Givi Kesanashvili | Principal Platform Engineer & AI Architect" } = Astro.props;
 const sections = [
-  ["/blog/", "Blog"],
+  ["/standards/", "Standards"],
+  ["/journeys/", "Journeys"],
   ["/projects/", "Projects"],
   ["/about/", "About"],
 ];
 const path = Astro.url.pathname;
-const inGuide = path.startsWith("/engineering-harness/");
 ---
 
 <!doctype html>
@@ -43,10 +43,10 @@ const inGuide = path.startsWith("/engineering-harness/");
     </script>
   </head>
   <body
-    class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 min-h-screen antialiased flex flex-col"
+    class="site min-h-screen antialiased flex flex-col"
   >
     <header class="border-b border-gray-200 dark:border-gray-800">
-      <div class="max-w-5xl mx-auto px-6 py-2 sm:py-4 sm:flex sm:justify-between sm:items-center">
+      <div class="max-w-6xl mx-auto px-6 py-2 sm:py-4 md:flex md:justify-between md:items-center">
         <div class="flex items-center justify-between gap-3">
           <a href="/" aria-label="GiviKDev home" class="brand font-semibold text-lg hover:text-accent dark:hover:text-accent-dark">
             <span aria-hidden="true">GK</span> GiviKDev
@@ -74,25 +74,26 @@ const inGuide = path.startsWith("/engineering-harness/");
             </svg>
           </button>
         </div>
-        <nav aria-label="Main" class="flex justify-between gap-4 sm:gap-7 flex-wrap">
+        <nav aria-label="Main" class="flex justify-between gap-2 sm:gap-7 flex-wrap">
           {sections.map(([href, label]) => (
             <a href={href} class="section-link" aria-current={
               path === href ? "page" :
-              path.startsWith(href) || (inGuide && href === "/blog/") ? "true" : undefined
+              path.startsWith(href) ? "true" : undefined
             }>{label}</a>
           ))}
         </nav>
       </div>
     </header>
 
-    <main class="w-full max-w-5xl mx-auto px-6 py-9 sm:py-12 flex-1">
+    <main class="w-full max-w-6xl mx-auto px-6 py-9 sm:py-12 flex-1">
       <slot />
     </main>
 
     <footer class="border-t border-gray-200 dark:border-gray-800 mt-14">
-      <div class="max-w-5xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-500">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-500">
         <span>&copy; {new Date().getFullYear()} Givi Kesanashvili</span>
-        <div class="flex gap-4">
+        <div class="flex flex-wrap gap-3 sm:gap-4">
+          <a href="/rss.xml">RSS</a>
           <a href="https://github.com/GiviKDev" class="hover:text-gray-900 dark:hover:text-gray-100">GitHub</a>
           <a href="https://www.linkedin.com/in/givikesanashvili/" class="hover:text-gray-900 dark:hover:text-gray-100">LinkedIn</a>
         </div>

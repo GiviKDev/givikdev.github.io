@@ -1,118 +1,76 @@
 ---
 import Base from "../layouts/Base.astro";
-import { featuredId, publishedPosts } from "../posts";
-
-const posts = (await publishedPosts()).filter(post => post.id !== featuredId).slice(0, 2);
-const date = new Intl.DateTimeFormat("en-GB", {
-  year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
+import Directory from "../components/Directory.astro";
+import { library, url } from "../library";
+const { children, recent } = await library();
+const journeys = children("journeys");
+const updated = recent.filter(p => p.data.published || p.id.split("/").length === 2);
+const updates = [...new Set(updated.map(p => p.data.updated))].flatMap(day => {
+  const items = updated.filter(p => p.data.updated === day);
+  const types = [...new Set(items.map(p => p.id.split("/")[0]))];
+  const first = types.map(t => items.find(p => p.id.startsWith(t + "/"))!);
+  return [...first, ...items.filter(p => !first.includes(p))];
 });
 ---
-
-<Base
-  title="Givi Kesanashvili | Principal Platform Engineer and AI Architect"
-  description="I build AI products and the platforms behind them. Explore a RAG trace, repository policy checks, MCP authentication and agent usage attribution."
->
-  <div class="home">
-    <div class="lead-grid">
-      <header>
-        <p class="eyebrow">Tbilisi, Georgia</p>
-        <h1>Givi Kesanashvili</h1>
-        <p class="role">Principal Platform Engineer<br />&amp; AI Architect</p>
-        <p class="summary">
-          I build AI applications on Azure and AWS, from the code that
-          retrieves a document to the infrastructure that runs it. I use
-          production traces to decide what to change next.
-        </p>
-        <a class="essay-link" href={`/blog/${featuredId}/`}>How I develop software with AI →</a>
-        <div class="links">
-          <a href="https://github.com/GiviKDev">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/givikesanashvili/">LinkedIn ↗</a>
-          <a href="/about/">About me</a>
-        </div>
-      </header>
-
-      <section class="trace" aria-labelledby="trace-title">
-        <p class="eyebrow">RAG request · synthetic trace</p>
-        <h2 id="trace-title">Where did 240 ms go?</h2>
-        <fieldset>
-          <legend class="sr-only">Compare retrieval implementations</legend>
-          <input id="before" name="version" type="radio" checked />
-          <label for="before">Before</label>
-          <input id="after" name="version" type="radio" />
-          <label for="after">After</label>
-          <div class="plot">
-            <div class="row"><span>Retrieve</span><i><b class="search"></b></i><span>120 ms</span></div>
-            <div class="row"><span>Metadata</span><i class="reads"><b></b></i><span class="old">300 ms</span><span class="new">60 ms</span></div>
-            <div class="row"><span>Generate</span><i><b class="generate"></b></i><span>480 ms</span></div>
-            <div class="row ticks"><span></span><span><small>0</small><small>450</small><small>900 ms</small></span></div>
-            <div class="total"><span class="old">5 sequential reads</span><span class="new">1 batched read</span>
-              <strong class="old">900 ms</strong><strong class="new">660 ms</strong>
-            </div>
-          </div>
-        </fieldset>
-        <a href="/blog/batching-rag-metadata/">Read the code change →</a>
-      </section>
-    </div>
-
-    <section class="block-section">
-      <div class="section-title"><h2>Open source</h2><a href="/projects/">All projects →</a></div>
-      <div class="projects">
-        <a href="/projects/#engineering-harness">
-          <span class="eyebrow">Repository policy</span>
-          <strong>Engineering Harness</strong>
-          <span>Check whether a failing test actually prevents a merge.</span>
-          <em>Explore the project →</em>
-        </a>
-        <a href="/projects/#oauth">
-          <span class="eyebrow">ASP.NET Core</span>
-          <strong>GiviKDev.OAuth</strong>
-          <span>Connect MCP clients to identity providers that require preregistration.</span>
-          <em>Explore the project →</em>
-        </a>
-        <a href="/projects/#agent-usage">
-          <span class="eyebrow">TypeScript · prototype</span>
-          <strong>Agent Usage</strong>
-          <span>Attribute model calls to GitHub issues when an agent switches tasks.</span>
-          <em>Explore the project →</em>
-        </a>
+<Base title="Givi Kesanashvili | Principal Platform Engineer and AI Architect"
+  description="Engineering standards, open questions and the software I build to test my ideas.">
+  <header class="intro">
+    <div>
+      <p class="kicker">Principal Platform Engineer &amp; AI Architect</p>
+      <h1>Givi Kesanashvili</h1>
+      <p>I build AI applications and the platforms behind them.
+        Here I keep my engineering standards and follow the questions that make me reconsider them.</p>
+      <div class="project-jump">
+        <a href="/about/">About me</a>
+        <a href="https://github.com/GiviKDev">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/givikesanashvili/">LinkedIn ↗</a>
       </div>
-    </section>
-
-    <section class="block-section">
-      <h2>Decisions from production</h2>
-      <dl>
-        <div>
-          <dt>Tenant provisioning</dt>
-          <dd>I brought Terraform and deployment workflows into one repository.
-            Provisioning a new tenant went from two to three weeks to about
-            15 minutes. Each additional tenant incurs only usage-based costs.</dd>
-        </div>
-        <div>
-          <dt>Agent observability</dt>
-          <dd>I built a highly available Langfuse deployment with ClickHouse,
-            then led the move to Amazon Bedrock AgentCore Observability.
-            <a href="/blog/agent-trace-migration/">What should survive the migration?</a></dd>
-        </div>
-        <div>
-          <dt>Release engineering</dt>
-          <dd>I worked with seven teams across about 30 repositories to standardize
-            versioning and release checks. We build an artifact once and promote
-            that same artifact through environments.
-            <a href="/engineering-harness/release/">How promotion works</a></dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="block-section">
-      <div class="section-title"><h2>From the blog</h2><a href="/blog/">All articles →</a></div>
-      <ul>
-        {posts.map((post) => (
-          <li><a href={`/blog/${post.id}/`}>
-            <time datetime={post.data.pubDate.toISOString()}>{date.format(post.data.pubDate)}</time>
-            <span>{post.data.title}</span>
-          </a></li>
-        ))}
+    </div>
+    <svg viewBox="0 0 340 190" class="drawing" aria-hidden="true" fill="none">
+      <defs>
+        <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity=".26"/>
+        </pattern>
+      </defs>
+      <rect width="340" height="190" fill="url(#grid)" />
+      <g stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 100H324m-9-9 9 9-9 9" stroke="var(--ink)" />
+        <path d="M44 100C86 100 68 30 114 30H184C227 30 214 100 254 100" stroke="currentColor" />
+        <path d="M114 100C153 100 142 156 184 156H282" stroke="var(--marker)" />
+        {[44,114,254].map(x => <circle cx={x} cy="100" r="7" fill="var(--paper)" stroke="var(--ink)" />)}
+        {[114,184].map(x => <circle cx={x} cy="30" r="7" fill="var(--paper)" stroke="currentColor" />)}
+        <circle cx="184" cy="156" r="7" fill="var(--paper)" stroke="var(--marker)" />
+        <circle cx="282" cy="156" r="5" fill="var(--marker)" stroke="var(--marker)" />
+      </g>
+    </svg>
+  </header>
+  <div class="pair">
+    <section class="block">
+      <h2><a href="/standards/">Engineering Standards <span>→</span></a></h2>
+      <p>What I use today and why.</p>
+      <ul class="standards">
+        {children("standards").map(item => <li><a href={url(item)}>{item.data.title} <span>→</span></a></li>)}
       </ul>
     </section>
+    <section class="block">
+      <h2><a href="/journeys/">Engineering Journeys <span>→</span></a></h2>
+      <p>Questions I’m still working through.</p>
+      <Directory pages={journeys} />
+    </section>
   </div>
+  <section class="block">
+    <h2><a href="/projects/">Open-source projects <span>→</span></a></h2>
+    <div class="projects">
+      {children("projects").map(item => (
+        <a href={url(item)}>
+          <strong>{item.data.title} <span>→</span></strong>
+          <p>{item.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="block">
+    <h2>Recent updates</h2>
+    <Directory pages={updates.slice(0, 5)} updates />
+  </section>
 </Base>

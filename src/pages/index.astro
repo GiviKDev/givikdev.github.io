@@ -1,10 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getCollection } from "astro:content";
+import { featuredId, publishedPosts } from "../posts";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id))
-  .slice(0, 5);
+const posts = (await publishedPosts()).filter(post => post.id !== featuredId).slice(0, 2);
 const date = new Intl.DateTimeFormat("en-GB", {
   year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
 });
@@ -25,11 +23,11 @@ const date = new Intl.DateTimeFormat("en-GB", {
           retrieves a document to the infrastructure that runs it. I use
           production traces to decide what to change next.
         </p>
+        <a class="essay-link" href={`/blog/${featuredId}/`}>How I develop software with AI →</a>
         <div class="links">
           <a href="https://github.com/GiviKDev">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/givikesanashvili/">LinkedIn ↗</a>
           <a href="/about/">About me</a>
-          <a href="/engineering-harness/">How I work →</a>
         </div>
       </header>
 
@@ -59,23 +57,23 @@ const date = new Intl.DateTimeFormat("en-GB", {
     <section class="block-section">
       <div class="section-title"><h2>Open source</h2><a href="/projects/">All projects →</a></div>
       <div class="projects">
-        <a href="/engineering-harness/repository-as-code/">
+        <a href="/projects/#engineering-harness">
           <span class="eyebrow">Repository policy</span>
           <strong>Engineering Harness</strong>
           <span>Check whether a failing test actually prevents a merge.</span>
-          <em>Run the policy check →</em>
+          <em>Explore the project →</em>
         </a>
         <a href="/projects/#oauth">
           <span class="eyebrow">ASP.NET Core</span>
           <strong>GiviKDev.OAuth</strong>
           <span>Connect MCP clients to identity providers that require preregistration.</span>
-          <em>Follow the OAuth flow →</em>
+          <em>Explore the project →</em>
         </a>
         <a href="/projects/#agent-usage">
           <span class="eyebrow">TypeScript · prototype</span>
           <strong>Agent Usage</strong>
           <span>Attribute model calls to GitHub issues when an agent switches tasks.</span>
-          <em>Try the offline demo →</em>
+          <em>Explore the project →</em>
         </a>
       </div>
     </section>
@@ -106,7 +104,7 @@ const date = new Intl.DateTimeFormat("en-GB", {
     </section>
 
     <section class="block-section">
-      <div class="section-title"><h2>Engineering notes</h2><a href="/blog/">All notes →</a></div>
+      <div class="section-title"><h2>From the blog</h2><a href="/blog/">All articles →</a></div>
       <ul>
         {posts.map((post) => (
           <li><a href={`/blog/${post.id}/`}>

@@ -2,6 +2,9 @@
 title: "How many tokens went into this pull request?"
 description: "One agent session can touch two issues, and one issue can produce several pull requests. A worked example of what can be counted safely."
 pubDate: 2026-12-31
+related:
+  label: "Agent Usage and the VS Code setup"
+  href: "/projects/#agent-usage"
 ---
 
 I want to compare the effort I expected for an issue with what went

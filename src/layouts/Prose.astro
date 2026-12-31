@@ -9,9 +9,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props.frontmatter ?? Astro.props;
-const slug = Astro.url.pathname.split("/").filter(Boolean).pop();
-const index = chapters.findIndex(([id]) => id === slug);
 const link = (chapter?: string[]) => chapter ? root + chapter[0] + "/" : root;
+const index = chapters.findIndex(item => link(item) === Astro.url.pathname);
 const previous = chapters[index - 1];
 const next = chapters[index + 1];
 ---
@@ -20,6 +19,10 @@ const next = chapters[index + 1];
   {index < 0 ? (
     <article class="reading prose dark:prose-invert"><slot /></article>
   ) : (
+    <nav class="trail" aria-label="Breadcrumb">
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <a href={root}>Engineering Harness guide</a>
+    </nav>
     <div class="manual">
       <aside>
         <details class="guide-menu" open>
@@ -30,7 +33,7 @@ const next = chapters[index + 1];
               <section>
                 <h2 class="kicker">{group.title}</h2>
                 {group.items.map(item => (
-                  <a href={link(item)} aria-current={slug === item[0] ? "page" : undefined}>{item[1]}</a>
+                  <a href={link(item)} aria-current={chapters[index] === item ? "page" : undefined}>{item[1]}</a>
                 ))}
               </section>
             ))}
@@ -40,8 +43,8 @@ const next = chapters[index + 1];
       <div class="min-w-0">
         <article class="prose dark:prose-invert"><slot /></article>
         <nav class="turn-page" aria-label="Chapter navigation">
-          <a href={link(previous)}><small>← Previous</small>{previous?.[1] ?? "Overview"}</a>
-          <a href={link(next)}><small>{next ? "Next →" : "Back to ↑"}</small>{next?.[1] ?? "Overview"}</a>
+          <a href={link(previous)}><small>{previous ? "← Previous chapter" : "← Guide"}</small>{previous?.[1] ?? "Overview"}</a>
+          <a href={link(next)}><small>{next ? "Next chapter →" : "Back to guide ↑"}</small>{next?.[1] ?? "Overview"}</a>
         </nav>
       </div>
     </div>

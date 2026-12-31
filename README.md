@@ -1,4 +1,4 @@
-# Givi Kesanashvili | Engineering notes
+# Givi Kesanashvili | Engineering blog and projects
 
 Personal engineering site and blog of Givi Kesanashvili.
 It contains technical writing and public projects on AI architecture,
@@ -7,7 +7,15 @@ platform engineering, and AI-native software delivery. Built with
 [Tailwind CSS](https://tailwindcss.com/), deployed
 to [GitHub Pages](https://givikdev.github.io).
 
-## How I work
+## AI-driven development
+
+Start with [How I develop software with AI](src/blog/ai-driven-development.md).
+The [blog](https://givikdev.github.io/blog/) features
+this essay alongside the latest articles. Set
+`related.label` and `related.href` in a post's
+frontmatter to suggest a next read.
+
+## Engineering Harness guide
 
 [Engineering Harness](https://givikdev.github.io/engineering-harness/)
 connects the design decisions, repository policy and

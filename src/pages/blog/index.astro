@@ -1,41 +1,44 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getCollection } from "astro:content";
+import { featuredId, publishedPosts } from "../../posts";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || b.id.localeCompare(a.id));
-const topics = [
-  { title: "Retrieval and observability", ids: ["batching-rag-metadata", "your-ai-agent-passed-all-tests", "agent-trace-migration"] },
-  { title: "Engineering tools and delivery", ids: ["engineering-harness", "agent-usage-by-issue"] },
-];
-const assigned = new Set(topics.flatMap(t => t.ids));
-topics.push({title: "More notes", ids: posts.filter(p => !assigned.has(p.id)).map(p => p.id)});
+const posts = await publishedPosts();
+const featured = posts.find(post => post.id === featuredId);
+if (!featured) throw new Error(`Missing published article: ${featuredId}`);
+const articles = posts.filter(post => post !== featured);
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 ---
 
-<Base title="Engineering notes | Givi Kesanashvili" description="Worked examples of AI observability, developer tools, release engineering and platform design.">
-  <header class="guide-intro mb-10">
-    <h1>Engineering notes</h1>
-    <p>Each note follows one engineering decision. For the practices behind them, start with
-      <a class="text-accent dark:text-accent-dark underline" href="/engineering-harness/">How I work</a>.</p>
-  </header>
-  <div class="guide-directory">
-    {topics.map(topic => {
-      const entries = posts.filter(p => topic.ids.includes(p.id));
-      return entries.length > 0 && (
-        <section>
-          <h2 class="kicker">{topic.title}</h2>
+<Base title="Blog | Givi Kesanashvili" description="How I develop software with AI and what I learn from running AI systems in production.">
+  <div class="blog-index">
+    <header class="guide-intro">
+      <h1>Blog</h1>
+      <p class="lead">How I use AI to develop software and what I learn from running AI systems in production.</p>
+    </header>
+    <a class="featured-post" href={`/blog/${featured.id}/`}>
+      <p class="kicker">Start here · AI-driven development</p>
+      <h2>{featured.data.title} <span aria-hidden="true">→</span></h2>
+      <p>{featured.data.description}</p>
+    </a>
+    <section aria-labelledby="latest">
+      <div class="archive-heading">
+        <h2 id="latest">Latest articles</h2>
+        <a href="/rss.xml">RSS feed</a>
+      </div>
+      {articles.map(({ id, data }) => (
+        <a class="article-row" href={`/blog/${id}/`}>
+          <time datetime={data.pubDate.toISOString()}>{date.format(data.pubDate)}</time>
           <div>
-            {entries.map(({id, data}) => (
-              <a href={`/blog/${id}/`}>
-                <time datetime={data.pubDate.toISOString()}>{date.format(data.pubDate)}</time>
-                <strong>{data.title} <span aria-hidden="true">→</span></strong>
-                <span>{data.description}</span>
-              </a>
-            ))}
+            <h3>{data.title} <span aria-hidden="true">→</span></h3>
+            <p>{data.description}</p>
           </div>
-        </section>
-      );
-    })}
+        </a>
+      ))}
+    </section>
+    <a class="reading-link" href="/engineering-harness/">
+      <span class="kicker">Reference</span>
+      <strong>Engineering Harness guide →</strong>
+      Choose a check, protect a release or follow a change into production.
+    </a>
   </div>
 </Base>

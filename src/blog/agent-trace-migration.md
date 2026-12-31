@@ -2,6 +2,9 @@
 title: "What should survive an agent tracing migration?"
 description: "A practical test for moving from self-hosted Langfuse to managed observability. Start with a tool call that fails, retries and succeeds."
 pubDate: 2026-12-30
+related:
+  label: "Five reads for five search results"
+  href: "/blog/batching-rag-metadata/"
 ---
 
 I built a highly available Langfuse deployment on AWS. Keeping ClickHouse

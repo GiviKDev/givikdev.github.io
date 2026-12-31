@@ -78,6 +78,36 @@ export const sources = {
     url: "https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/",
     note: "Defines usage fields and their counting conventions. A token count alone cannot identify the issue a developer was working on."
   },
+  aspireMcp: {
+    author: "Aspire",
+    title: "Aspire agent MCP command",
+    url: "https://aspire.dev/reference/cli/commands/aspire-agent-mcp/",
+    note: "The dashboard-only mode exposes three tools for reading traces, structured logs and the logs associated with a trace. These are the current interfaces for exploring the workflow."
+  },
+  traceDesign: {
+    author: "GiviKDev",
+    title: "Trace Analyzer MCP Server",
+    url: "https://github.com/GiviKDev/engineering-harness/blob/aa67263cf4601b3919719fed2a69eb41be9c107c/docs/methods/trace-analyzer/README.md",
+    note: "My design for listing, analyzing and comparing traces includes the trade-offs between Aspire, Jaeger, Tempo and file exports. It describes proposed behavior."
+  },
+  registrationWalk: {
+    author: "GiviKDev",
+    title: "User registration, sample walk report",
+    url: "https://github.com/GiviKDev/engineering-harness/blob/aa67263cf4601b3919719fed2a69eb41be9c107c/plugins/journey-verification/journeys/user-registration.md#sample-walk-report",
+    note: "The example records five successful client steps and one failed database budget. It separates the observed count from the proposed fix."
+  },
+  traceQuality: {
+    author: "GiviKDev",
+    title: "Open problems in observability tooling",
+    url: "https://github.com/GiviKDev/engineering-harness/blob/aa67263cf4601b3919719fed2a69eb41be9c107c/docs/practices/016-open-problems.md#trace-quality-analyzer",
+    note: "I proposed evaluating trace coverage, naming, attributes and context propagation. The open question is how to detect what the instrumentation missed."
+  },
+  verificationRoadmap: {
+    author: "GiviKDev",
+    title: "Engineering Harness roadmap",
+    url: "https://github.com/GiviKDev/engineering-harness/blob/aa67263cf4601b3919719fed2a69eb41be9c107c/docs/practices/017-roadmap.md",
+    note: "The roadmap separates the published agent and skills from the planned read-only integration, missing-span experiment and CI checks."
+  },
   usage: {
     author: "GiviKDev",
     title: "Agent Usage design decisions",

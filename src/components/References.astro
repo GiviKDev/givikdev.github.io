@@ -1,0 +1,25 @@
+---
+import { references, type Page } from "../library";
+const { page } = Astro.props as { page: Page };
+const items = references(page);
+---
+{items.length > 0 && (
+  <section id="references" class="references" aria-labelledby="source-heading">
+    <h2 id="source-heading">Sources and further reading</h2>
+    <ol>
+      {items.map(({ author, title, url, note, difference }) => (
+        <li>
+          <div class="kicker">{author}</div>
+          <a href={url}>{title} <span aria-hidden="true">↗</span></a>
+          <p>{note}</p>
+          {difference && (
+            <aside class="difference">
+              <h3>Where I differ</h3>
+              <p>{difference}</p>
+            </aside>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

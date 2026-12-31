@@ -1,65 +1,63 @@
-# Givi Kesanashvili | Engineering blog and projects
+# Givi Kesanashvili | Engineering standards and journeys
 
-Personal engineering site and blog of Givi Kesanashvili.
-It contains technical writing and public projects on AI architecture,
-platform engineering, and AI-native software delivery. Built with
-[Astro](https://astro.build/), styled with
-[Tailwind CSS](https://tailwindcss.com/), deployed
-to [GitHub Pages](https://givikdev.github.io).
+[The site](https://givikdev.github.io/) is built with Astro 6,
+Markdown and Tailwind CSS. GitHub Pages serves static output.
 
-## AI-driven development
+## Where to write
 
-Start with [How I develop software with AI](src/blog/ai-driven-development.md).
-The [blog](https://givikdev.github.io/blog/) features
-this essay alongside the latest articles. Set
-`related.label` and `related.href` in a post's
-frontmatter to suggest a next read.
+- [Standards](src/content/standards) explain current engineering practice.
+  Keep the URL stable. Record why a decision changed in the commit and
+  update the page date. Subpages belong in a directory beside the parent.
+- [Journeys](src/content/journeys) introduce open questions. An exploration
+  can stay open. Dated entries sit under the journey they belong to.
+- [Projects](src/content/projects) explain what someone can run today.
+- [About](src/pages/about.md) is a standalone page.
 
-## Engineering Harness guide
+Keep private notes outside this public repository. The draft flag only
+controls generated output. It cannot hide a commit.
 
-[Engineering Harness](https://givikdev.github.io/engineering-harness/)
-connects the design decisions, repository policy and
-runtime verification behind these projects. Start with
-[working principles](src/pages/engineering-harness/principles.md),
-then try the [repository comparison](src/pages/engineering-harness/repository-as-code.md).
+## Sources and disagreements
 
-The [guide index](src/guide.ts) controls the overview,
-sidebar and chapter order. Each slug maps to a Markdown
-page in `src/pages/engineering-harness/`.
+Register a source once in [sources.ts](src/sources.ts). Attribute its
+claims and explain what it contributes. Add the source ID to relevant
+pages. A difference belongs to the specific page and source.
+Explain the alternative, the reason for choosing it and where the
+trade-off might change. A preference alone cannot establish superiority.
 
-## Read the articles
+For a working example see the [Engineering Harness standard](src/content/standards/engineering-harness.md).
 
-- [Five reads for five search results](src/blog/batching-rag-metadata.md)
-- [How many tokens went into this pull request?](src/blog/agent-usage-by-issue.md)
-- [What should survive an agent tracing migration?](src/blog/agent-trace-migration.md)
-- [Why I built Engineering Harness](src/blog/engineering-harness.md)
-- [The upload passed. Can the user find the document?](src/blog/your-ai-agent-passed-all-tests.md)
+```yaml
+---
+title: "When should a check block a merge?"
+description: "What can happen before a correction reaches users?"
+updated: "2026-12-31"
+sources: [openai]
+differences:
+  openai: "I require the isolation test before merging because a later fix cannot undo a disclosure."
+links: [projects/engineering-harness]
+---
+```
 
-## Open source
+Add a quoted ISO date in `published` for a journey entry. The build
+orders entries by that date. For each link use the target path relative
+to `src/content` without its extension. Reverse links are automatic.
 
-- [Engineering Harness](https://github.com/GiviKDev/engineering-harness) checks repository policy and guides journey verification.
-- [GiviKDev.OAuth](https://github.com/GiviKDev/oauth) connects MCP clients to enterprise identity providers.
-- [Agent Usage](https://github.com/GiviKDev/agent-usage) explores attribution of model calls to work items using synthetic data.
+[The schema](src/content.config.ts) checks metadata. Generated pages
+include annotated sources, optional comparisons and related reading.
+The same data feeds Markdown exports, `/content-index.json` and
+`/llms.txt`. The RSS feed contains dated entries.
 
 ## Development
 
-Install [mise](https://mise.jdx.dev/) and review
-`mise.toml` before trusting the checkout. The setup
-task installs locked dependencies and uses prek to
-install the pre-commit and commit message hooks.
+Review the mise configuration before trusting the checkout.
 
 ```sh
 mise trust
-mise install
 mise run setup
 mise run dev
 ```
 
-## Quality
-
-Run all hooks and generate the static site in `dist/`.
-Use `mise run preview` to inspect the result.
-
-```sh
-mise run check
-```
+Run `mise run check` for hooks and the production build.
+The build runs [static output checks](scripts/check-site.mjs) for
+internal links, anchors, redirects, references and data exports.
+Run `mise run preview` to inspect the result.

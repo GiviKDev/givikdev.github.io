@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Directory from "../../components/Directory.astro";
+import { sections, library, type Section } from "../../library";
+export function getStaticPaths() {
+  return Object.keys(sections).map(section => ({ params: { section } }));
+}
+const section = Astro.params.section as Section;
+const { title, intro } = sections[section];
+const { children, recent } = await library();
+---
+<Base title={title + " | Givi Kesanashvili"} description={intro}>
+  <div class="index-page">
+    <header class="guide-intro">
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+    </header>
+    {section === "projects" && <span id="ai-driven-development"></span>}
+    <Directory pages={children(section)} />
+    {section === "journeys" && (
+      <section class="block">
+        <h2>Latest entries</h2>
+        <Directory pages={recent.filter(p => p.data.published).slice(0, 6)} updates />
+      </section>
+    )}
+  </div>
+</Base>

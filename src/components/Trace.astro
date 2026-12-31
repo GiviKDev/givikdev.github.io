@@ -1,0 +1,20 @@
+<section class="trace" aria-labelledby="trace-title">
+    <p class="eyebrow">RAG request · synthetic trace</p>
+    <h2 id="trace-title">Where did 240 ms go?</h2>
+    <fieldset>
+      <legend class="sr-only">Compare retrieval implementations</legend>
+      <input id="before" name="version" type="radio" checked />
+      <label for="before">Before</label>
+      <input id="after" name="version" type="radio" />
+      <label for="after">After</label>
+      <div class="plot">
+        <div class="row"><span>Retrieve</span><i><b class="search"></b></i><span>120 ms</span></div>
+        <div class="row"><span>Metadata</span><i class="reads"><b></b></i><span class="old">300 ms</span><span class="new">60 ms</span></div>
+        <div class="row"><span>Generate</span><i><b class="generate"></b></i><span>480 ms</span></div>
+        <div class="row ticks"><span></span><span><small>0</small><small>450</small><small>900 ms</small></span></div>
+        <div class="total"><span class="old">5 sequential reads</span><span class="new">1 batched read</span>
+          <strong class="old">900 ms</strong><strong class="new">660 ms</strong>
+        </div>
+      </div>
+    </fieldset>
+  </section>

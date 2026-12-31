@@ -21,30 +21,12 @@ it. If it's not, you just made it better.
 
 ## Project structure
 
-```text
-src/
-  blog/            # blog post .md files (collection)
-  layouts/         # Astro layout components
-  pages/           # Astro page routes
-    engineering-harness/  # topic section
-      index.astro  # landing page (table, cards)
-      layers.md    # sub-page (prose)
-      ...          # other .md sub-pages
-    blog/
-      index.astro  # listing (queries collection)
-      [id].astro   # post template
-    about.md       # standalone page (prose)
-    projects.astro # standalone page (card layout)
-    index.astro    # home page
-  styles/          # global CSS (Tailwind)
-  content.config.ts
-public/            # static assets (favicon, images)
-.github/
-  copilot-instructions.md  # this file
-  instructions/    # scoped AI instruction files
-  workflows/       # GitHub Actions (deploy)
-.planning/         # internal docs (gitignored)
-```
+Standards, journeys and projects live in src/content.
+Read the authoring examples in README.md. A journey
+can stay open. Label author preferences separately
+from source claims and keep private notes out of Git.
+Use src/sources.ts for shared references. Include
+a page-specific explanation when a practice differs.
 
 ## Key conventions
 
@@ -53,7 +35,7 @@ public/            # static assets (favicon, images)
   deprecated @astrojs/tailwind integration)
 - @tailwindcss/typography for prose styling
 - @astrojs/mdx for content that needs components
-- Content collections with Zod schemas for blog posts
+- Content collections with Zod schemas for public content
 - Static output, deployed via withastro/action
 - System fonts only, no external font loading
 - Standalone pages as flat files (about.md, not
@@ -74,10 +56,7 @@ public/            # static assets (favicon, images)
 
 - `.astro` files for layout-heavy pages and route
   templates
-- `.md` files for blog posts (rendered via content
-  collections) and prose pages (rendered directly
-  from src/pages/)
-- Topic section index pages are `.astro` files
+- Markdown content and one standalone About page
 
 ## Related repos
 

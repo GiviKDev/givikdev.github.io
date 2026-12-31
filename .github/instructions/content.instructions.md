@@ -1,5 +1,5 @@
 ---
-applyTo: 'src/blog/**,src/pages/engineering-harness/**,src/pages/**'
+applyTo: 'src/content/**,src/pages/**'
 description: 'Voice, tone, and structure rules for
   blog content'
 ---
@@ -30,7 +30,7 @@ Don't add a TODO. Fix it.
 are wrong, change them. "But the instructions say"
 is not a defense for bad output.)
 
-## Blog posts
+## Journey entries
 
 1. Quick context, then the problem. No "let me tell
    you a story" intros.

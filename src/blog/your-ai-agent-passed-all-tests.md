@@ -3,6 +3,9 @@ title: "The upload passed. Can the user find the document?"
 description: "How to test a background indexing job, enforce tenant isolation and diagnose a missing result after an API returns success."
 pubDate: 2026-05-12
 updatedDate: 2026-12-31
+related:
+  label: "Why I built Engineering Harness"
+  href: "/blog/engineering-harness/"
 ---
 
 An agent adds a document upload endpoint. The test sends a

@@ -17,19 +17,18 @@ design breaks down in production. A recurring support question
 can turn into a change in application code, a new trace, or a
 check that every team can run before release.
 
-## Why I keep these notes
+## Why I write
 
 I enjoy taking something that works and finding out
 whether I can make it better. Writing forces me to
 explain what I changed, why I thought it would help
 and what evidence would make me change my mind.
 
-I want each note to stand on its own. The [engineering
-guide](/engineering-harness/) is where I keep my
-current thinking. The [notes](/blog/) show individual
-decisions, including the limits of the examples.
-The [projects](/projects/) are where you can try
-the ideas and question the implementation.
+In [How I develop software with AI](/blog/ai-driven-development/),
+I follow one change from the first prompt to the
+checks that protect the next release. My [blog](/blog/)
+covers individual decisions. The [projects](/projects/)
+give you a way to try the ideas yourself.
 
 ## What I work on
 

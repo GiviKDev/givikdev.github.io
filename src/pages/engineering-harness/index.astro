@@ -1,44 +1,26 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { groups, root } from "../../guide";
+import { featuredId } from "../../posts";
 ---
 
 <Base
-  title="How I work | Engineering Harness | Givi Kesanashvili"
-  description="How I turn a production observation into a repeatable engineering practice across code, repository settings and releases."
+  title="Engineering Harness guide | Givi Kesanashvili"
+  description="A practical reference for testing user journeys, checking repository policy and promoting the same artifact through environments."
 >
   <header class="guide-intro">
-    <p class="kicker">Engineering Harness</p>
-    <h1>How I work</h1>
-    <p class="lead">If something works, that's a reason to ask whether it could work better.</p>
-    <p>When I build with AI, I can change a system faster than I can keep a mental
-      model of it. I need a way to check what I think the software does. I also want
-      the next person who changes it to understand why I made that decision.</p>
-    <p>I call the tools, rules and feedback that make this possible an
-      <strong>engineering harness</strong>. Here's how I use one.</p>
+    <a class="back-link" href="/blog/">← Blog</a>
+    <h1>Engineering Harness guide</h1>
+    <p class="lead">An engineering harness is the set of tools, rules and feedback that helps a team check what its software does as it changes.</p>
+    <p>Choose a chapter for the problem you're working on. For the reasoning behind the checks, read the essay or try the project.</p>
+    <div class="project-jump">
+      <a href={`/blog/${featuredId}/`}>How I develop software with AI</a>
+      <a href="/projects/#engineering-harness">Explore the project</a>
+    </div>
   </header>
 
-  <section class="example-path" aria-labelledby="example-title">
-    <p class="kicker">One change, end to end</p>
-    <h2 id="example-title">Would you change a search that returns the right results?</h2>
-    <div>
-      <a href="/blog/batching-rag-metadata/">
-        <strong>01 · Read the trace →</strong>
-        The search works. Five citations trigger five sequential reads. Try batching them.
-      </a>
-      <a href="/engineering-harness/journeys/">
-        <strong>02 · Test the risk →</strong>
-        A faster query could expose another tenant's metadata. Test with two accounts.
-      </a>
-      <a href="/engineering-harness/repository-as-code/">
-        <strong>03 · Protect the fix →</strong>
-        Make the isolation test mandatory. Check whether a failure can still reach main.
-      </a>
-    </div>
-  </section>
-
-  <section class="guide-directory" aria-labelledby="guide-title">
-    <h2 id="guide-title">Engineering guide</h2>
+  <section class="guide-directory mt-10" aria-labelledby="guide-title">
+    <h2 id="guide-title">Chapters</h2>
     {groups.map(group => (
       <section>
         <h3 class="kicker">{group.title}</h3>

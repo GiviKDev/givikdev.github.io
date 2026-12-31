@@ -3,6 +3,9 @@ title: "Why I built Engineering Harness"
 description: "A passing CI run leaves a question unanswered. What happens to the next merge if that check fails?"
 pubDate: 2026-05-12
 updatedDate: 2026-12-31
+related:
+  label: "Repository as Code"
+  href: "/engineering-harness/repository-as-code/"
 ---
 
 I wanted a simple way to tell whether the release rules a

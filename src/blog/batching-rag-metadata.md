@@ -2,6 +2,9 @@
 title: "Five reads for five search results"
 description: "A worked RAG trace shows where 240 ms went, how to batch metadata reads and which tenant checks have to survive the change."
 pubDate: 2026-12-31
+related:
+  label: "The upload passed. Can the user find the document?"
+  href: "/blog/your-ai-agent-passed-all-tests/"
 ---
 
 Suppose a retrieval-augmented generation (RAG) application
